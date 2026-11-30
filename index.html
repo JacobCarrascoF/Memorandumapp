@@ -1583,7 +1583,7 @@ function guestEmoFix(){if(!Array.isArray(S.guestEmotions))S.guestEmotions=[];con
   /* Cada emoción ajena se guarda con el código de su autor (autor~emoción): así nunca se confunde con la tuya, aunque se llame igual */
   let ch=!!mv.length;(S.memories||[]).forEach(m=>{if(!(m.origin&&m.origin!==me))return;(m.emotions||[]).forEach((id,i)=>{if(id.includes('~'))return;const nid=m.origin+'~'+id;if(!S.guestEmotions.find(x=>x.id===nid)){const src=S.guestEmotions.find(x=>x.id===id)||S.emotions.find(x=>x.id===id);if(src)S.guestEmotions.push({id:nid,name:src.name,color:src.color})}m.emotions[i]=nid;ch=true})});
   if(ch){const used=new Set((S.memories||[]).flatMap(m=>m.emotions||[]));S.guestEmotions=S.guestEmotions.filter(e=>e.id.includes('~')&&used.has(e.id));saveLocal()}}
-function ensureSettings(){guestEmoFix();if(S.settings&&!S.settings.trialStart)S.settings.trialStart=iso(new Date());if(!Array.isArray(S.cards))S.cards=[];(S.memories||[]).forEach(normDrawers);if(!Array.isArray(S.customTypes))S.customTypes=[];S.profile={name:'',birthYear:'',about:'',...(S.profile||{})};S.settings={...DEFAULT_SETTINGS,...(S.settings||{})};if(!I18N[S.settings.lang])S.settings.lang='es'}
+function ensureSettings(){guestEmoFix();try{fixDefaultNames()}catch(e){}if(S.settings&&!S.settings.trialStart)S.settings.trialStart=iso(new Date());if(!Array.isArray(S.cards))S.cards=[];(S.memories||[]).forEach(normDrawers);if(!Array.isArray(S.customTypes))S.customTypes=[];S.profile={name:'',birthYear:'',about:'',...(S.profile||{})};S.settings={...DEFAULT_SETTINGS,...(S.settings||{})};if(!I18N[S.settings.lang])S.settings.lang='es'}
 
 let view='hoy', firstHoy=true;
 let filters={q:'',emotion:null,type:'',drawer:'',tag:null,date:null};
@@ -1810,12 +1810,16 @@ function allTypeIds(){return [...TYPE_IDS,...(S.customTypes||[]).map(c=>c.id)]}
 function emosByUse(list){list=list||S.emotions;const c={};S.memories.forEach(m=>(m.emotions||[]).forEach(id=>c[id]=(c[id]||0)+1));return list.map((e,i)=>({e,i,n:c[e.id]||0})).sort((a,b)=>b.n-a.n||a.i-b.i).map(x=>lensEmo(x.e))}
 function typesByUse(){const c={};S.memories.forEach(m=>c[m.type]=(c[m.type]||0)+1);return allTypeIds().map((id,i)=>({id,i,n:c[id]||0})).sort((a,b)=>b.n-a.n||a.i-b.i).map(x=>x.id)}
 function typeHidden(id){return ((S.settings&&S.settings.hiddenTypes)||[]).includes(id)}
+function fixDefaultNames(){if(!S||!S.drawers)return false;const cur=I18N[lang()];if(!cur)return false;let ch=false;const all=Object.values(I18N);
+  S.drawers.forEach(d=>{if(d.id==='d-misdias'){if(d.name!==cur.tdDrawer&&all.some(L=>L.tdDrawer===d.name)){d.name=cur.tdDrawer;ch=true}}else if(cur.defDrawer[d.id]&&d.name!==cur.defDrawer[d.id]&&all.some(L=>L.defDrawer&&L.defDrawer[d.id]===d.name)){d.name=cur.defDrawer[d.id];ch=true}});
+  S.emotions.forEach(e=>{if(cur.defEmo[e.id]&&e.name!==cur.defEmo[e.id]&&all.some(L=>L.defEmo&&L.defEmo[e.id]===e.name)){e.name=cur.defEmo[e.id];ch=true}});
+  return ch}
 function setLang(l){
   if(!I18N[l]||l===lang())return;
   const from=I18N[lang()],to=I18N[l];
   S.emotions.forEach(e=>{if(from.defEmo[e.id]&&e.name===from.defEmo[e.id])e.name=to.defEmo[e.id]});
   S.drawers.forEach(d=>{if(from.defDrawer[d.id]&&d.name===from.defDrawer[d.id])d.name=to.defDrawer[d.id]});
-  S.settings.lang=l;applyLang();savePalette();
+  S.settings.lang=l;applyLang();fixDefaultNames();savePalette();
 }
 function applyLang(){
   document.documentElement.lang=lang();document.title=t('docTitle');{const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',t('docDesc'));const cn=$('#canon');if(cn)cn.setAttribute('href','https://memorandumapp.com/'+(lang()==='es'?'':'?lang='+lang()))}
@@ -2647,7 +2651,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.35';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.35.1';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
