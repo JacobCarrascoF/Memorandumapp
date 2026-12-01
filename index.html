@@ -1589,7 +1589,7 @@ let view='hoy', firstHoy=true;
 let filters={q:'',emotion:null,type:'',drawer:'',tag:null,date:null};
 let archMode='lista',archSort='fecha';
 let rep={period:'semana',offset:0};
-let resurfIdx=0;
+let resurfIdx=null;
 let draft=null, edErr='', linkQ='', newDrawerName='', newTypeOpen=false, newTypeName='', newEmoOpen=false, newEmoName='', newEmoColor='';
 
 /* =========================================================
@@ -1963,7 +1963,7 @@ function rmSchedule(){clearTimeout(rmTimer);rmTimer=null;const box=$('.resurf-mi
   if(pr){pr.style.setProperty('--rmdur',RM_DUR+'ms');pr.classList.add('run')}
   rmTimer=setTimeout(()=>{const b=$('.resurf-mini');if(!b)return;if(rmVisible(b))rmStep(1,false);else rmSchedule()},RM_DUR)}
 function rmStep(dir,manual){const box=$('.resurf-mini');if(!box)return;const pool=resurfPool();if(pool.length<2)return;
-  const btn=box.querySelector('.rm-main');resurfIdx=((resurfIdx+dir)%pool.length+pool.length)%pool.length;const m=pool[resurfIdx];
+  const btn=box.querySelector('.rm-main');resurfIdx=(((resurfIdx||0)+dir)%pool.length+pool.length)%pool.length;const m=pool[resurfIdx];
   btn.classList.add(manual?(dir>0?'rm-sl-l':'rm-sl-r'):'rm-out');
   setTimeout(()=>{if(!btn.isConnected)return;btn.innerHTML=rmItemHTML(m);btn.dataset.id=m.id;box.style.setProperty('--c',mainColor(m));hydratePhotos(btn);
     btn.classList.remove('rm-out','rm-sl-l','rm-sl-r');btn.classList.add(manual?(dir>0?'rm-in-l':'rm-in-r'):'rm-in-up');void btn.offsetWidth;btn.classList.remove('rm-in-up','rm-in-l','rm-in-r')},manual?220:340);
@@ -2272,8 +2272,14 @@ function resurfPool(){
   /* Primero los recuerdos con foto (desde hace una semana), luego el resto (desde hace dos) */
   const withPh=rest.filter(m=>ph(m)&&daysAgo(m.date)>=7),noPh=rest.filter(m=>!ph(m)&&daysAgo(m.date)>=14);
   const seed=+today.replace(/-/g,'');const mix=a=>a.map((m,i)=>[((i+1)*2654435761+seed)%1000003,m]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-  return [...same.filter(ph),...same.filter(m=>!ph(m)),...mix(withPh),...noPh];
+  const pool=[...same.filter(ph),...same.filter(m=>!ph(m)),...mix(withPh),...noPh];pool.prio=same.length+withPh.length;return pool;
 }
+/* Cada vez que se abre la app, otro recuerdo para empezar: primero entre los del día y los que tienen foto */
+function rmPickStart(pool){const n=pool.length;if(!n)return 0;const k=pool.prio>0?pool.prio:n;const last=S.settings.rmLast;let i=Math.floor(Math.random()*k);
+  if(k>1&&pool[i].id===last)i=(i+1+Math.floor(Math.random()*(k-1)))%k;else if(k===1&&pool[i].id===last&&n>1)i=1+Math.floor(Math.random()*(n-1));
+  S.settings.rmLast=pool[i].id;try{saveLocal()}catch(e){}return i}
+let rmHiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){rmHiddenAt=Date.now();return}
+  if(rmHiddenAt&&Date.now()-rmHiddenAt>3*60*1000&&view==='hoy'&&!(dlg&&dlg.open)){resurfIdx=null;const y=window.scrollY;render();window.scrollTo(0,y)}});
 /* ---------- Recordatorio del día en Hoy: uno al día, se puede cerrar ---------- */
 function nudgesOn(){return !(S.settings&&S.settings.nudges===false)}
 function streakRun(){const today=iso(new Date());const me=S.settings.deviceId;const days=new Set(S.memories.filter(m=>!(m.origin&&me&&m.origin!==me)).map(m=>m.date));const now=fromIso(today),ago=d=>iso(addDays(now,-d));let k=days.has(today)?0:1,run=0;while(days.has(ago(k+run)))run++;return {run,today:days.has(today)}}
@@ -2322,7 +2328,7 @@ function vHoy(){
   }
   const pool=resurfPool();
   if(pool.length){
-    resurfIdx=resurfIdx%pool.length;const m=pool[resurfIdx];
+    if(resurfIdx==null)resurfIdx=rmPickStart(pool);resurfIdx=resurfIdx%pool.length;const m=pool[resurfIdx];
     h+=`<div class="resurf-mini" data-n="${pool.length}" style="--c:${mainColor(m)}"><button class="rm-main" data-act="open" data-id="${m.id}">${rmItemHTML(m)}</button>${pool.length>1?rmCtlHTML():''}</div>`;
   }
   h+=`<h2 class="sec">${esc(t('latest'))}</h2><div class="fichas">${hoyList().map(ficha).join('')}</div>
@@ -4986,7 +4992,7 @@ document.addEventListener('click',e=>{
     case 'rumbo-scale':{rumboPick=true;const y=window.scrollY;render();window.scrollTo(0,y);break}
     case 'rumbo-set':{S.settings.rumbo=v;rumboPick=false;saveLocal();const y=window.scrollY;render();window.scrollTo(0,y);break}
     case 'rumbo-open':{const sc=rumboScale();rumboPick=false;rep={period:sc==='w1'?'semana':(sc==='m6'||sc==='y1')?'anio':'mes',offset:0};infTab=isPlus()?'emo':'res';go('informe');window.scrollTo(0,0);break}
-    case 'shuffle':{const n=resurfPool().length;resurfIdx=(resurfIdx+1+Math.floor(Math.random()*Math.max(1,n-1)))%Math.max(1,n);render();break}
+    case 'shuffle':{const n=resurfPool().length;resurfIdx=((resurfIdx||0)+1+Math.floor(Math.random()*Math.max(1,n-1)))%Math.max(1,n);render();break}
     case 'seed':seed();break;
     case 'filter-date':filters={...NOFILTER(),date:v};archMode='lista';go('archivo');break;
     case 'filter-emo':galEmos.has(v)?galEmos.delete(v):galEmos.add(v);render();break;
