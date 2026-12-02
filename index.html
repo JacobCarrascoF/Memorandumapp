@@ -492,6 +492,19 @@ html[data-font="maquina"] .greet,html[data-font="mano"] .greet{letter-spacing:-.
 .sky-legend .hscroll{margin:0;padding:2px 0;flex:1;min-width:0}
 .sky-legend .chip b{font-weight:600;font-size:12px;opacity:.75}
 .sky-hint{margin:2px 0 10px;font-size:12.5px}
+.sky.v2 #skysvg{background:#100F18}
+.sky .sky-info svg,.sky .sky-info img.sky-thumb{min-height:0}.sky .sky-info .btn svg{display:inline-block;width:18px;height:18px;max-height:none;vertical-align:-3px;margin-right:4px}
+.sky.v2 g.node .core{pointer-events:none}.sky.v2 g.node.loose{opacity:.55}.sky.v2 g.node.dim{opacity:.28}.sky.v2 line.edge.dim,.sky.v2 circle.neb.dim{opacity:.15}
+.sky.v2 text.cnlbl{font-family:var(--serif);fill:#ECE9F7;pointer-events:auto;cursor:pointer;letter-spacing:.02em;transition:opacity .2s}.sky.v2 text.cnlbl.dim{opacity:.3}.sky.v2 text.cnlbl .cnn{font-family:var(--sans);font-size:.62em;fill:#9C97B5}
+.sky.v2 text.t1{paint-order:stroke;stroke:#100F18;stroke-width:3px;stroke-opacity:.8}
+#skysvg.has-sel g.node:not(.lit):not(.sel){opacity:.18}#skysvg.has-sel line.edge{opacity:.18}#skysvg.has-sel text.cnlbl{opacity:.35}
+#skythreads path{animation:thr .5s ease}@keyframes thr{from{stroke-opacity:0}}
+.sky.v2 g.node.sel .dot{filter:drop-shadow(0 0 4px #fff)}
+.sky-cns{display:flex;gap:6px;margin:0 0 10px;padding:2px 0}.sky-cns .chip{flex:none}.sky-cns .chip small{opacity:.6;font-size:12px;margin-left:2px}
+.cn-new{text-align:center;padding:6px 4px 4px}.cn-new .cn-sky{background:#100F18;border-radius:18px;padding:18px;margin:0 0 14px}.cn-new .cn-mini{width:100%;max-height:220px;display:block}
+.cn-new .cn-kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}.cn-new h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:4px 0 6px}
+.cn-new-star{animation:cnst 1.6s ease-in-out infinite}@keyframes cnst{50%{r:6.5;opacity:.75}}
+
 .sky-snip{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.35;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sky-thumb{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--line)}
 .sky g.ph image{pointer-events:auto}
@@ -905,7 +918,7 @@ es:{
   cardsEmpty:'Todavía no has guardado ninguna. Puedes crearlas desde un recuerdo, un día, el Informe o el mapa.',
   cardShare:'Compartir', cardDownload:'Descargar', tCardDeleted:'Tarjeta borrada.', tCardErr:'No he podido guardar la imagen.',
   cardKinds:{dual:'Juntos',sky:'Cielo',story:'Periodo',mem:'Recuerdo',day:'Día',conn:'Conexión',stat:'Estadística',map:'Mapa',reloj:'Gráfico',diario:'Diario'},
-  skyAll:'Siempre', skyMonth:'Este mes', skyYear:'Este año', skyShowing:'Mostrando', skyAllLbl:'todos tus recuerdos', skyZoomIn:'Acercar', skyZoomOut:'Alejar', skyReset:'Ver todo',
+  skyAllCn:'Todo el cielo', skyCnHint:'Cada constelación nace de una etiqueta que has puesto a 3 recuerdos o más. Toca una estrella para viajar por sus hilos.', skyCnFb:'Aún no tienes constelaciones: pon la misma etiqueta a 3 recuerdos y nacerá la primera. Mientras, tus estrellas se agrupan por emoción.', skyCnStars:n=>n===1?'1 estrella':`${n} estrellas`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella para ver sus hilos.', skyCnMake:'Crear imagen', skyThreadsBase:n=>n===1?'1 hilo · desliza para viajar':`${n} hilos · desliza para viajar`, skyThreadsNone:'Sin hilos todavía: ponle una etiqueta o enlázalo.', cnNewT:'Nueva constelación', cnGrowT:'Tu constelación crece', cnNewP:tg=>`Tus recuerdos con «${tg}» ya forman una constelación.`, cnGrowP:(tg,n)=>`«${tg}» ya tiene ${n} estrellas.`, cnSee:'Verla en el cielo', skyAll:'Siempre', skyMonth:'Este mes', skyYear:'Este año', skyShowing:'Mostrando', skyAllLbl:'todos tus recuerdos', skyZoomIn:'Acercar', skyZoomOut:'Alejar', skyReset:'Ver todo',
   skyOpen:'Abrir', skyMake:'Crear imagen de este cielo', skyCardTitle:'Mi cielo', skyStats:(n,c)=>`${n} recuerdos y ${c} conexiones`, inclNames:'Incluir los nombres', seeSky:'Ver su cielo',
   legalLink:'Aviso legal, privacidad y condiciones',
   shareBtn:'Crear imagen', shareTitle:'Crear una imagen', shareNote:'La imagen se crea en tu móvil y se guarda en tus tarjetas. Nada sale de aquí hasta que tú decidas compartirla.', dyBtnLbl:'Botón «Tu diario» en Hoy', dyBtnHint:'Si lo ocultas, tu diario sigue en Archivo.', shareShowLbl:'Botones para crear imágenes', shareShowOn:'Mostrar', shareShowOff:'Ocultar', shareShowHint:'Si los ocultas, no aparecerán en los recuerdos, los días, el informe ni las estadísticas.', inclPhoto:'Incluir la foto', inclQuote:'Incluir la cita', inclText:'Incluir lo que escribí',
@@ -1143,7 +1156,7 @@ en:{
   cardsEmpty:"You haven't saved any yet. You can create them from a memory, a day, the Report or the map.",
   cardShare:'Share', cardDownload:'Download', tCardDeleted:'Card deleted.', tCardErr:"I couldn't save the image.",
   cardKinds:{dual:'Together',sky:'Sky',story:'Period',mem:'Memory',day:'Day',conn:'Connection',stat:'Statistic',map:'Map',reloj:'Chart',diario:'Diary'},
-  skyAll:'All time', skyMonth:'This month', skyYear:'This year', skyShowing:'Showing', skyAllLbl:'all your memories', skyZoomIn:'Zoom in', skyZoomOut:'Zoom out', skyReset:'Show all',
+  skyAllCn:'Whole sky', skyCnHint:'Each constellation is born from a tag you’ve used on 3 memories or more. Tap a star to travel along its threads.', skyCnFb:'No constellations yet: give 3 memories the same tag and the first one will appear. Meanwhile, your stars are grouped by emotion.', skyCnStars:n=>n===1?'1 star':`${n} stars`, skyCnSpan:(a,b)=>`from ${a} to ${b}`, skyCnTap:'Tap a star to see its threads.', skyCnMake:'Create image', skyThreadsBase:n=>n===1?'1 thread · swipe to travel':`${n} threads · swipe to travel`, skyThreadsNone:'No threads yet: give it a tag or link it.', cnNewT:'New constellation', cnGrowT:'Your constellation is growing', cnNewP:tg=>`Your memories tagged “${tg}” now form a constellation.`, cnGrowP:(tg,n)=>`“${tg}” now has ${n} stars.`, cnSee:'See it in the sky', skyAll:'All time', skyMonth:'This month', skyYear:'This year', skyShowing:'Showing', skyAllLbl:'all your memories', skyZoomIn:'Zoom in', skyZoomOut:'Zoom out', skyReset:'Show all',
   skyOpen:'Open', skyMake:'Create an image of this sky', skyCardTitle:'My sky', skyStats:(n,c)=>`${n} memories and ${c} connections`, inclNames:'Include the names', seeSky:'See its sky',
   legalLink:'Legal notice, privacy and terms',
   shareBtn:'Create image', shareTitle:'Create an image', shareNote:'The image is created on your phone and kept in your cards. Nothing leaves here until you decide to share it.', dyBtnLbl:'“Your diary” button on Today', dyBtnHint:'If you hide it, your diary is still in Archive.', shareShowLbl:'Buttons to create images', shareShowOn:'Show', shareShowOff:'Hide', shareShowHint:"If you hide them, they won't appear in memories, days, the report or statistics.", inclPhoto:'Include the photo', inclQuote:'Include the quote', inclText:'Include what I wrote',
@@ -1381,7 +1394,7 @@ ca:{
   cardsEmpty:"Encara no n'has desat cap. Les pots crear des d'un record, un dia, l'Informe o el mapa.",
   cardShare:'Compartir', cardDownload:'Descarrega', tCardDeleted:'Targeta esborrada.', tCardErr:"No he pogut desar la imatge.",
   cardKinds:{dual:'Junts',sky:'Cel',story:'Període',mem:'Record',day:'Dia',conn:'Connexió',stat:'Estadística',map:'Mapa',reloj:'Gràfic',diario:'Diari'},
-  skyAll:'Sempre', skyMonth:'Aquest mes', skyYear:'Aquest any', skyShowing:'Mostrant', skyAllLbl:'tots els teus records', skyZoomIn:'Apropa', skyZoomOut:'Allunya', skyReset:"Veure-ho tot",
+  skyAllCn:'Tot el cel', skyCnHint:'Cada constel·lació neix d’una etiqueta que has posat a 3 records o més. Toca una estrella per viatjar pels seus fils.', skyCnFb:'Encara no tens constel·lacions: posa la mateixa etiqueta a 3 records i naixerà la primera. Mentrestant, les teves estrelles s’agrupen per emoció.', skyCnStars:n=>n===1?'1 estrella':`${n} estrelles`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella per veure’n els fils.', skyCnMake:'Crea una imatge', skyThreadsBase:n=>n===1?'1 fil · llisca per viatjar':`${n} fils · llisca per viatjar`, skyThreadsNone:'Encara sense fils: posa-li una etiqueta o enllaça’l.', cnNewT:'Nova constel·lació', cnGrowT:'La teva constel·lació creix', cnNewP:tg=>`Els teus records amb «${tg}» ja formen una constel·lació.`, cnGrowP:(tg,n)=>`«${tg}» ja té ${n} estrelles.`, cnSee:'Veure-la al cel', skyAll:'Sempre', skyMonth:'Aquest mes', skyYear:'Aquest any', skyShowing:'Mostrant', skyAllLbl:'tots els teus records', skyZoomIn:'Apropa', skyZoomOut:'Allunya', skyReset:"Veure-ho tot",
   skyOpen:'Obre', skyMake:"Crea una imatge d'aquest cel", skyCardTitle:'El meu cel', skyStats:(n,c)=>`${n} records i ${c} connexions`, inclNames:'Inclou els noms', seeSky:'Veure el seu cel',
   legalLink:'Avís legal, privacitat i condicions',
   shareBtn:'Crea una imatge', shareTitle:'Crea una imatge', shareNote:"La imatge es crea al teu mòbil i es desa a les teves targetes. Res no surt d'aquí fins que tu decideixis compartir-la.", dyBtnLbl:'Botó «El teu diari» a Avui', dyBtnHint:'Si l’amagues, el teu diari continua a Arxiu.', shareShowLbl:'Botons per crear imatges', shareShowOn:'Mostra', shareShowOff:'Amaga', shareShowHint:'Si els amagues, no apareixeran als records, als dies, a l’informe ni a les estadístiques.', inclPhoto:'Inclou la foto', inclQuote:'Inclou la cita', inclText:'Inclou el que vaig escriure',
@@ -2392,7 +2405,7 @@ function vArchivo(){
   <div id="sel-bar">${selBarHTML()}</div>
   <div class="arch-view"><div class="seg seg-full" role="group" aria-label="${esc(t('view'))}"><button data-act="mode" data-v="lista" aria-pressed="${archMode==='lista'}">${t('cards')}</button><button data-act="mode" data-v="constelacion" aria-pressed="${archMode==='constelacion'}">${t('sky')}</button><button data-act="mode" data-v="fotos" aria-pressed="${archMode==='fotos'}">${t('photos')}</button><button data-act="mode" data-v="sonidos" aria-pressed="${archMode==='sonidos'}">${esc(t('soundsMode'))}</button><button data-act="mode" data-v="tarjetas" aria-pressed="${archMode==='tarjetas'}">${t('cardsMode')}</button></div></div>
 
-  <div id="results">${archMode==='lista'?resultsHTML():archMode==='fotos'?galleryHTML():archMode==='sonidos'?soundsHTML():archMode==='tarjetas'?cardsHTML():`${skyHeaderHTML()}<div class="sky" id="sky"></div><p class="note" style="margin-top:10px">${esc(t('skyNote'))}</p>${skyButtonsHTML()}`}</div>`;
+  <div id="results">${archMode==='lista'?resultsHTML():archMode==='fotos'?galleryHTML():archMode==='sonidos'?soundsHTML():archMode==='tarjetas'?cardsHTML():`${skyHeaderHTML2()}<div class="sky" id="sky"></div><p class="note sky-hint" style="margin-top:10px">${esc(t('skyCnHint'))}</p>${skyButtonsHTML()}`}</div>`;
 }
 function selInfo(){
   const parts=[];
@@ -2518,7 +2531,7 @@ function skyLayout(ms,edges,narrow){
   return nodes;
 }
 function skyColors(th){return th==='dark'?{bg:'#14131D',dust:'rgba(255,255,255,.28)',line:'rgba(220,215,240,.38)',strong:'rgba(240,236,250,.8)',label:'#D3CFE3',halo:.55,lineA:.7}:{bg:'#F4F2F8',dust:'rgba(38,35,61,.16)',line:'rgba(38,35,61,.28)',strong:'rgba(38,35,61,.72)',label:'#4A4660',halo:.35,lineA:.85}}
-function drawSky(){
+function drawSkyOld(){
   const box=$('#sky');if(!box)return;
   const {ms,edges}=skyGraph();const th=skyThemeNow();const C=skyColors(th);
   box.style.background=C.bg;box.style.borderColor=th==='dark'?'#2A2838':'var(--line)';box.classList.toggle('full',skyFs);box.classList.toggle('dark',th==='dark');
@@ -2545,7 +2558,7 @@ function drawSky(){
   box.querySelectorAll('image[data-photo-sky]').forEach(im=>photoURL(im.dataset.photoSky).then(u=>{if(u)im.setAttribute('href',u)}));
   {const info=$('#skyinfo');let sx=null,sy=0;info.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});info.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)skyStep(dx<0?1:-1)});info.addEventListener('pointercancel',()=>{sx=null});info.style.touchAction='pan-y'}
 }
-function skyApply(){
+function skyApply(){if(skyLast&&skyLast.v2)return sky2Apply();
   const svg=$('#skysvg');if(!svg||!skyLast)return;const box=$('#sky');const {z,tx,ty}=skyView;
   $('#skyworld').setAttribute('transform',`translate(${tx} ${ty}) scale(${z})`);
   const k=skyLast.bbox.w/Math.max(260,box.clientWidth||340);const u=k/z;const N=skyLast.nodes.length;
@@ -2577,7 +2590,7 @@ function skyFocusRing(){if(!skyLast||!skyRing)return;const ns=skyRing.list.map(k
   const z=Math.max(1,Math.min(4,Math.min(bb.w*0.42/mx,bb.h*0.3/my)));const cx=bb.x+bb.w/2,cy=bb.y+bb.h*0.38;
   const to={z,tx:cx-b0.x*z,ty:cy-b0.y*z},from={...skyView},t0=performance.now(),D=380;
   const step=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;skyView={z:from.z+(to.z-from.z)*e,tx:from.tx+(to.tx-from.tx)*e,ty:from.ty+(to.ty-from.ty)*e};skyApply();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function skySelect(i,keepRing,dir){
+function skySelect(i,keepRing,dir){if(skyLast&&skyLast.v2)return sky2Select(i,keepRing,dir);
   if(!keepRing){skyRing=i==null?null:{list:[i,...skyNeighbors(i)],pos:0};if(skyRing&&skyLast)setTimeout(skyFocusRing,0)}
   skySel=i;skyApply();const box=$('#skyinfo');if(!box)return;
   if(i==null){box.hidden=true;return}
@@ -2603,6 +2616,144 @@ function skyBind(){
   svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||Math.abs(e.deltaY)>0))return;e.preventDefault();const f=skyToUser(svg,e.clientX,e.clientY);skyZoomAt(f,skyView.z*Math.exp(-e.deltaY*.0025))},{passive:false});
 }
 function skyButtonsHTML(){return showShare()?`<div class="row" style="margin-top:12px"><button class="btn quiet" data-act="sky-make">${IMG_ICON}${esc(t('skyMake'))}</button><button class="btn quiet" data-act="sky-film">▶ ${esc(t('skyFilmBtn'))}${isPlus()?'':' '+plusBadge()}</button></div>`:''}
+
+/* =========================================================
+   Constelaciones v2: cada etiqueta con 3 recuerdos o más es una constelación
+   ========================================================= */
+let skyCn=null,skyShareL=null;
+function hashStr(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rndGen(seed){let s=seed||1;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function memAlive(m){return 1+((m.photos||[]).length?1.2:0)+Math.min((m.links||[]).length,3)*.6+((m.emotions||[]).length>1?.4:0)+((m.text||m.quote)?.4:0)}
+function skyCons(ms){
+  const cnt={};ms.forEach(m=>(m.tags||[]).forEach(tg=>cnt[tg]=(cnt[tg]||0)+1));
+  const groups=new Map();let loose=[];let fb=false;
+  ms.forEach(m=>{const tg=(m.tags||[]).filter(x=>cnt[x]>=3).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b))[0];if(tg){if(!groups.has(tg))groups.set(tg,[]);groups.get(tg).push(m)}else loose.push(m)});
+  let cons=[...groups.entries()].map(([k,v])=>({key:'#'+k,tag:k,name:k,ms:v}));
+  cons.filter(c=>c.ms.length<2).forEach(c=>loose.push(...c.ms));cons=cons.filter(c=>c.ms.length>=2);
+  if(!cons.length){fb=true;loose=[];const g=new Map();ms.forEach(m=>{const e=emo((m.emotions||[])[0]);const k=e?e.id:'_';if(!g.has(k))g.set(k,[]);g.get(k).push(m)});
+    cons=[...g.entries()].filter(([k,v])=>k!=='_'&&v.length>=3).map(([k,v])=>({key:'e:'+k,emo:k,name:emo(k).name,ms:v}));
+    const inC=new Set(cons.flatMap(c=>c.ms.map(m=>m.id)));ms.forEach(m=>{if(!inC.has(m.id))loose.push(m)})}
+  cons.sort((a,b)=>b.ms.length-a.ms.length||a.name.localeCompare(b.name));
+  const MAXS=36;cons.forEach(c=>{c.n=c.ms.length;if(c.ms.length>MAXS){const keep=[...c.ms].sort((a,b)=>memAlive(b)-memAlive(a)).slice(0,MAXS);const ks=new Set(keep.map(m=>m.id));c.ms.filter(m=>!ks.has(m.id)).forEach(m=>loose.push(m));c.ms=keep}
+    const col={};c.ms.forEach(m=>{const e=emo((m.emotions||[])[0]);if(e)col[e.color]=(col[e.color]||0)+1});c.color=(Object.entries(col).sort((a,b)=>b[1]-a[1])[0]||['#C9C4E0'])[0];
+    const ds=c.ms.map(m=>m.date).sort();c.d0=ds[0];c.d1=ds[ds.length-1]});
+  return {cons,loose,fb};
+}
+function cnShape(c){
+  const ms=[...c.ms].sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));const n=ms.length,R=24+15*Math.sqrt(n),rnd=rndGen(hashStr(c.key));
+  const pts=ms.map((m,k)=>{const rr=R*Math.sqrt((k+.6)/n)*(.72+rnd()*.4),a=k*2.39996+rnd()*1.3;return {m,x:Math.cos(a)*rr,y:Math.sin(a)*rr*.86}});
+  for(let it=0;it<40;it++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const p=pts[i],q=pts[j];const dx=q.x-p.x,dy=q.y-p.y;const d=Math.hypot(dx,dy)||.01;if(d<24){const f=(24-d)/2/d;p.x-=dx*f;p.y-=dy*f;q.x+=dx*f;q.y+=dy*f}}
+  const inT=new Array(n).fill(false),best=new Array(n).fill(Infinity),par=new Array(n).fill(-1);best[0]=0;const E=[];
+  for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!inT[i]&&(u<0||best[i]<best[u]))u=i;inT[u]=true;if(par[u]>=0)E.push([par[u],u]);
+    for(let v=0;v<n;v++)if(!inT[v]){const d=Math.hypot(pts[u].x-pts[v].x,pts[u].y-pts[v].y);if(d<best[v]){best[v]=d;par[v]=u}}}
+  let r=0;pts.forEach(p=>r=Math.max(r,Math.hypot(p.x,p.y)));return {pts,E,r:r+20};
+}
+function skyLayout2(cons,loose,narrow){
+  const placed=[],vy=narrow?1.55:.9;
+  cons.forEach((c,ci)=>{const sh=cnShape(c);c.pts=sh.pts;c.E=sh.E;c.r=sh.r;
+    if(!ci){c.cx=0;c.cy=0}else{let a=ci*2.39996,d=0;for(let s=0;s<6000;s++){d+=1.6;a+=.09;const x=Math.cos(a)*d,y=Math.sin(a)*d*vy;if(placed.every(p=>Math.hypot(p.cx-x,p.cy-y)>p.r+c.r+(narrow?54:64))){c.cx=x;c.cy=y;break}}}
+    placed.push(c)});
+  const nodes=[],edges=[];
+  cons.forEach((c,ci)=>{const base=nodes.length;c.pts.forEach(p=>nodes.push({m:p.m,x:c.cx+p.x,y:c.cy+p.y,ci,deg:0}));c.E.forEach(([a,b])=>{edges.push({a:base+a,b:base+b,ci,strong:true,color:null});nodes[base+a].deg++;nodes[base+b].deg++});c.i0=base;c.i1=nodes.length});
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;cons.forEach(c=>{x0=Math.min(x0,c.cx-c.r);y0=Math.min(y0,c.cy-c.r);x1=Math.max(x1,c.cx+c.r);y1=Math.max(y1,c.cy+c.r+26)});
+  if(!cons.length){x0=-160;y0=-200;x1=160;y1=200}
+  const rnd=rndGen(91);const pad=40;
+  loose.forEach(m=>{let x,y;for(let k=0;k<10;k++){x=x0-pad+rnd()*(x1-x0+pad*2);y=y0-pad+rnd()*(y1-y0+pad*2);if(cons.every(c=>Math.hypot(c.cx-x,c.cy-y)>c.r*.9))break}nodes.push({m,x,y,ci:-1,deg:0})});
+  const P=56;const w=Math.max(x1-x0+pad*2,260)+P*2,h=Math.max(y1-y0+pad*2,220)+P*2;
+  return {nodes,edges,bbox:{x:x0-pad-P,y:y0-pad-P,w,h}};
+}
+function skyMemsNow(){let ms=filtered();const rg=skyRange();if(rg)ms=ms.filter(m=>m.date>=rg.s&&m.date<=rg.e);return ms}
+function skyHeaderHTML2(){
+  const pk=skyPeriod.kind;const ms=skyMemsNow();const {cons,fb}=skyCons(ms);
+  return `${skyMapsHTML()}<div class="row" role="group" aria-label="${esc(t('period'))}" style="margin:4px 0 10px">${[['all','skyAll'],['year','skyYear'],['month','skyMonth']].map(([k,l])=>`<button class="chip" data-act="sky-period" data-v="${k}" aria-pressed="${pk===k}">${esc(t(l))}</button>`).join('')}${pk==='range'?`<button class="chip" aria-pressed="true">${esc(skyPeriod.label)}</button>`:''}</div>
+  ${cons.length?`<div class="hscroll sky-cns" data-hs="skycns"><button class="chip" data-act="sky-cn" data-v="" aria-pressed="${skyCn==null}">✦ ${esc(t('skyAllCn'))}</button>${cons.map((c,i)=>`<button class="chip" style="--c:${c.color}" data-act="sky-cn" data-v="${i}" aria-pressed="${skyCn===i}"><i></i>${esc(c.name)} <small>${c.n}</small></button>`).join('')}</div>`:''}
+  ${fb?`<p class="note sky-hint">${esc(t('skyCnFb'))}</p>`:''}`;
+}
+function drawSky(){
+  const box=$('#sky');if(!box)return;
+  const ms=skyMemsNow();
+  box.style.background='#100F18';box.style.borderColor='#24222F';box.classList.add('dark','v2');box.classList.toggle('full',skyFs);
+  if(ms.length<2){box.innerHTML=`<div style="padding:24px"><p class="note" style="color:#D3CFE3">${esc(t('skyMin'))}</p></div>`;skyLast=null;return}
+  const narrow=(box.clientWidth||340)<600;const {cons,loose,fb}=skyCons(ms);const L=skyLayout2(cons,loose,narrow);const {nodes,edges,bbox}=L;
+  if(skyCn!=null&&!cons[skyCn])skyCn=null;
+  const rank=nodes.map((n,i)=>[i,(n.ci>=0?10:0)+memAlive(n.m)+n.deg]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);const order=new Map(rank.map((i,p)=>[i,p]));
+  const cardPos=nodes.map(n=>({x:n.x,y:n.y}));
+  skyLast={v2:true,nodes,edges,cons,fb,bbox,label:skyLabel(),n:ms.length,order,cardPos};
+  const used=[...new Set(nodes.map(n=>{const e=emo((n.m.emotions||[])[0]);return e?e.color:'#C9C4E0'}).concat(cons.map(c=>c.color)))];
+  const gid=c=>'g'+c.replace('#','');
+  const defs=used.map(c=>`<radialGradient id="${gid(c)}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".35" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')+cons.map((c,i)=>`<radialGradient id="neb${i}"><stop offset="0" stop-color="${c.color}" stop-opacity=".16"/><stop offset="1" stop-color="${c.color}" stop-opacity="0"/></radialGradient>`).join('');
+  const rnd=rndGen(7);let dust='';for(let i=0;i<220;i++)dust+=`<circle cx="${(bbox.x+rnd()*bbox.w).toFixed(1)}" cy="${(bbox.y+rnd()*bbox.h).toFixed(1)}" r="${(.3+rnd()*.9).toFixed(2)}" fill="rgba(255,255,255,${(.12+rnd()*.3).toFixed(2)})"/>`;
+  const neb=cons.map((c,i)=>`<circle class="neb" data-c="${i}" cx="${c.cx}" cy="${c.cy}" r="${(c.r*1.25).toFixed(1)}" fill="url(#neb${i})"/>`).join('');
+  const el=edges.map(e=>{const a=nodes[e.a],b=nodes[e.b];return `<line class="edge" data-c="${e.ci}" data-a="${e.a}" data-b="${e.b}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="rgba(226,222,245,.42)" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`}).join('');
+  const nd=nodes.map((n,i)=>{const e1=emo((n.m.emotions||[])[0]);const col=e1?e1.color:'#C9C4E0';const lo=n.ci<0;
+    return `<g class="node${lo?' loose':''}" data-i="${i}" data-id="${n.m.id}" tabindex="0" role="button" aria-label="${esc(memTitle(n.m))}"><circle class="hit" cx="${n.x}" cy="${n.y}" r="1" fill="transparent"/>${lo?'':`<circle class="halo" cx="${n.x}" cy="${n.y}" r="1" fill="url(#${gid(col)})"/>`}<circle class="dot" cx="${n.x}" cy="${n.y}" r="1" fill="${col}"/>${lo?'':`<circle class="core" cx="${n.x}" cy="${n.y}" r="1" fill="#fff" fill-opacity=".85"/>`}<text class="t1" x="${n.x}" y="${n.y}" text-anchor="middle" fill="#D9D5EA">${esc(cut(memTitle(n.m),narrow?18:24))}</text></g>`}).join('');
+  const lbl=cons.map((c,i)=>`<text class="cnlbl" data-c="${i}" data-act="sky-cn" data-v="${i}" x="${c.cx}" y="${c.cy+c.r}" text-anchor="middle">${esc(c.name)}<tspan class="cnn" dx="6">${c.n}</tspan></text>`).join('');
+  box.innerHTML=`<svg id="skysvg" viewBox="${bbox.x} ${bbox.y} ${bbox.w} ${bbox.h}" style="touch-action:none" aria-label="${esc(t('skyLbl'))}"><defs>${defs}</defs><g id="skyworld">${dust}${neb}${el}<g id="skythreads"></g>${nd}${lbl}</g></svg>
+  <div class="sky-ctrl"><button data-act="sky-zoom" data-v="in" aria-label="${esc(t('skyZoomIn'))}">+</button><button data-act="sky-zoom" data-v="out" aria-label="${esc(t('skyZoomOut'))}">−</button><button data-act="sky-zoom" data-v="reset" aria-label="${esc(t('skyReset'))}">⤢</button><button data-act="sky-fs" aria-label="${esc(skyFs?t('skyFsExit'):t('skyFsEnter'))}" title="${esc(skyFs?t('skyFsExit'):t('skyFsEnter'))}">${skyFs?'✕':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button></div>
+  <div class="sky-info" id="skyinfo" hidden></div>`;
+  skyView={z:1,tx:0,ty:0};skySel=null;skyRing=null;skyApply();skyBind();
+  {const info=$('#skyinfo');let sx=null,sy=0;info.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});info.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)skyStep(dx<0?1:-1)});info.addEventListener('pointercancel',()=>{sx=null});info.style.touchAction='pan-y'}
+  if(skyCn!=null)setTimeout(()=>sky2FocusCn(skyCn,true),0);
+}
+function sky2Apply(){
+  const svg=$('#skysvg');if(!svg||!skyLast)return;const box=$('#sky');const {z,tx,ty}=skyView;
+  $('#skyworld').setAttribute('transform',`translate(${tx} ${ty}) scale(${z})`);
+  const k=skyLast.bbox.w/Math.max(260,box.clientWidth||340);const u=k/z;
+  const lit=skyRing&&skyRing.list.length?new Set(skyRing.list):(skySel!=null?new Set([skySel]):null);
+  const fc=skyCn;
+  svg.querySelectorAll('g.node').forEach(g=>{const i=+g.dataset.i,n=skyLast.nodes[i];const lo=n.ci<0;
+    const rpx=lo?1.6:(2.6+Math.min(memAlive(n.m),4)*.9+Math.min(n.deg,4)*.35)*Math.min(1.5,Math.pow(z,.22));const r=rpx*u;
+    g.querySelector('.dot').setAttribute('r',r);g.querySelector('.hit').setAttribute('r',Math.max(r,11*u));
+    const h=g.querySelector('.halo');if(h)h.setAttribute('r',r*4.2);const c=g.querySelector('.core');if(c)c.setAttribute('r',r*.38);
+    const sel=skySel===i,on=lit&&lit.has(i);
+    const tx2=g.querySelector('.t1');tx2.setAttribute('font-size',12.5*u);tx2.setAttribute('y',n.y+r+15*u);
+    const cur=skyRing&&skyRing.list[skyRing.pos];const show=sel||i===cur||(skySel==null&&!lo&&((fc!=null&&n.ci===fc&&(skyLast.order.get(i)<4||z>=3.4))||z>=4));tx2.style.display=show?'':'none';
+    g.classList.toggle('lit',!!on);g.classList.toggle('sel',sel);g.classList.toggle('dim',fc!=null&&skySel==null&&n.ci!==fc)});
+  svg.querySelectorAll('text.cnlbl').forEach(tl=>{const ci=+tl.dataset.c,c=skyLast.cons[ci];tl.setAttribute('font-size',(fc===ci?19:15)*u);tl.setAttribute('y',c.cy+c.r+4*u);tl.classList.toggle('dim',fc!=null&&fc!==ci)});
+  svg.querySelectorAll('line.edge').forEach(l=>{const ci=+l.dataset.c;l.classList.toggle('dim',fc!=null&&skySel==null&&ci!==fc)});
+  svg.querySelectorAll('circle.neb').forEach(nb=>{const ci=+nb.dataset.c;nb.classList.toggle('dim',fc!=null&&ci!==fc)});
+  svg.querySelectorAll('#skythreads path').forEach(p=>p.setAttribute('stroke-width',1.8));
+  svg.classList.toggle('has-sel',skySel!=null);
+}
+function sky2Threads(i){const L=skyLast,m=L.nodes[i].m;const idx=new Map(L.nodes.map((n,k)=>[n.m.id,k]));const out=new Set();
+  (m.links||[]).forEach(id=>{const k=idx.get(id);if(k!=null&&k!==i)out.add(k)});
+  const tg=new Set(m.tags||[]);if(tg.size)L.nodes.forEach((n,k)=>{if(k!==i&&(n.m.tags||[]).some(x=>tg.has(x)))out.add(k)});
+  return [...out].sort((a,b)=>{const la=(m.links||[]).includes(L.nodes[a].m.id),lb=(m.links||[]).includes(L.nodes[b].m.id);if(la!==lb)return la?-1:1;return Math.abs(daysAgo(L.nodes[a].m.date)-daysAgo(m.date))-Math.abs(daysAgo(L.nodes[b].m.date)-daysAgo(m.date))}).slice(0,14)}
+function sky2DrawThreads(i){const g=$('#skythreads');if(!g)return;if(i==null){g.innerHTML='';return}const L=skyLast,a=L.nodes[i];const e1=emo((a.m.emotions||[])[0]);const col=e1?e1.color:'#E8E4F5';
+  g.innerHTML=(skyRing?skyRing.list.slice(1):[]).map(k=>{const b=L.nodes[k];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;const cx=mx-dy*.18,cy=my+dx*.18;const ln=(a.m.links||[]).includes(b.m.id);
+    return `<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}" fill="none" stroke="${col}" stroke-opacity=".9" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linecap="round"${ln?'':' stroke-dasharray="1 5"'}/>`}).join('')}
+function sky2Fly(to){const from={...skyView},t0=performance.now(),D=420;const step=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;skyView={z:from.z+(to.z-from.z)*e,tx:from.tx+(to.tx-from.tx)*e,ty:from.ty+(to.ty-from.ty)*e};skyApply();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function sky2Target(x,y,z,fy){const bb=skyLast.bbox;const cx=bb.x+bb.w/2,cy=bb.y+bb.h*(fy||.5);return {z,tx:cx-x*z,ty:cy-y*z}}
+function sky2FocusCn(ci,instant){const c=skyLast&&skyLast.cons[ci];if(!c)return;const bb=skyLast.bbox;const z=Math.max(1,Math.min(5,Math.min(bb.w/(c.r*2.6),bb.h/(c.r*3.2))));const to=sky2Target(c.cx,c.cy+8,z,.42);if(instant){skyView=to;skyApply()}else sky2Fly(to);sky2CnCard(ci)}
+function sky2CnCard(ci){const box=$('#skyinfo');if(!box)return;const c=skyLast.cons[ci];if(!c){box.hidden=true;return}
+  const span=c.d0===c.d1?fmt(c.d0,{day:'numeric',month:'short',year:'numeric'}):t('skyCnSpan',fmt(c.d0,{month:'short',year:'numeric'}),fmt(c.d1,{month:'short',year:'numeric'}));
+  box.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div style="min-width:0"><div style="font-family:var(--serif);font-size:24px;line-height:1.1"><span style="color:${c.color}">✦</span> ${esc(c.name)}</div><div class="note" style="font-size:13px">${esc(t('skyCnStars',c.n))} · ${esc(span)}</div><p class="note" style="font-size:13px;margin:6px 0 0">${esc(t('skyCnTap'))}</p></div><button class="btn quiet" data-act="sky-cn" data-v="" aria-label="${esc(t('close'))}">✕</button></div>${showShare()?`<div class="row" style="margin-top:8px"><button class="btn primary" data-act="sky-make-cn" data-v="${ci}">${IMG_ICON}${esc(t('skyCnMake'))}</button></div>`:''}`;
+  box.hidden=false}
+function sky2Select(i,keepRing,dir){
+  if(i==null){skySel=null;skyRing=null;sky2DrawThreads(null);if(skyCn!=null){sky2CnCard(skyCn)}else{const b=$('#skyinfo');if(b)b.hidden=true}skyApply();return}
+  if(!keepRing){skyRing={list:[i,...sky2Threads(i)],pos:0}}
+  const base=skyRing?skyRing.list[0]:i;skySel=i;sky2DrawThreads(base);
+  const n=skyLast.nodes[i];sky2Fly(sky2Target(n.x,n.y,Math.max(skyView.z,2.2),.36));
+  const box=$('#skyinfo');if(!box)return;const m=n.m;const cs=(m.emotions||[]).map(emo).filter(Boolean);const cn=n.ci>=0?skyLast.cons[n.ci]:null;
+  box.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div style="min-width:0">${cn?`<div class="note" style="font-size:12.5px;margin-bottom:2px"><span style="color:${cn.color}">✦</span> ${esc(cn.name)}</div>`:''}<div style="font-family:var(--serif);font-size:20px;line-height:1.15">${esc(memTitle(m))}</div><div class="note" style="font-size:13px">${esc(typeOf(m.type).label)}, ${esc(fmt(m.date,{day:'numeric',month:'short',year:'numeric'}))}</div><div class="row" style="gap:6px;margin-top:6px">${cs.map(e=>`<span class="chip" style="--c:${e.color};font-size:12px;padding:2px 10px"><i></i>${esc(e.name)}</span>`).join('')}</div>${(m.quote||m.text)?`<p class="sky-snip">${esc(cut(m.quote?'«'+m.quote+'»':m.text,140))}</p>`:''}</div>${(m.photos||[]).length?`<img class="sky-thumb" data-photo="${m.photos[0]}" alt="">`:''}<button class="btn quiet" data-act="sky-clear" aria-label="${esc(t('close'))}">✕</button></div><div class="row" style="margin-top:8px"><button class="btn primary" data-act="open" data-id="${m.id}">${esc(t('skyOpen'))}</button></div>`;
+  if(skyRing&&skyRing.list.length>1){box.insertAdjacentHTML('afterbegin',`<div class="sky-ring"><button class="ico" data-act="sky-step" data-v="-1" aria-label="${esc(t('prev'))}">‹</button><span>${skyRing.pos===0?esc(t('skyThreadsBase',skyRing.list.length-1)):esc(t('skyRingPos',skyRing.pos,skyRing.list.length-1))}</span><button class="ico" data-act="sky-step" data-v="1" aria-label="${esc(t('next'))}">›</button></div>`)}
+  else box.insertAdjacentHTML('afterbegin',`<div class="sky-ring"><span>${esc(t('skyThreadsNone'))}</span></div>`);
+  if(dir){box.classList.remove('slide-l','slide-r');void box.offsetWidth;box.classList.add(dir>0?'slide-l':'slide-r')}
+  box.hidden=false;hydratePhotos(box);
+}
+function skyCnL(ci){const L=skyLast,c=L.cons[ci];if(!c)return null;const ids=[];for(let k=c.i0;k<c.i1;k++)ids.push(k);const map=new Map(ids.map((k,p)=>[k,p]));
+  const nodes=ids.map(k=>L.nodes[k]),edges=L.edges.filter(e=>e.ci===ci).map(e=>({a:map.get(e.a),b:map.get(e.b),strong:true,color:null}));
+  const order=new Map(nodes.map((n,p)=>[p,p]).sort((a,b)=>memAlive(nodes[b[0]].m)-memAlive(nodes[a[0]].m)).map(([p],r)=>[p,r]));
+  return {v2:true,nodes,edges,label:c.name,n:c.n,order,cardPos:nodes.map(n=>({x:n.x,y:n.y})),cnName:c.name}}
+/* Al guardar: nace o crece una constelación */
+function cnMilestone(m,prevTags){const pt=new Set(prevTags||[]);let best=null;
+  (m.tags||[]).filter(x=>!pt.has(x)).forEach(tg=>{const n=vis().filter(x=>(x.tags||[]).includes(tg)).length;
+    if(n===3)best={kind:'new',tag:tg,n};else if(!best&&[5,10,20,30,50,100].includes(n))best={kind:'grow',tag:tg,n}});return best}
+function cnMiniSVG(tag){const ms=vis().filter(x=>(x.tags||[]).includes(tag)).slice(-36);const c={key:'#'+tag,ms};const sh=cnShape(c);const R=sh.r+10;
+  const st=sh.pts.map((p,i)=>{const e=emo((p.m.emotions||[])[0]);const col=e?e.color:'#C9C4E0';const last=p.m.id===ms[ms.length-1].id;return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${last?9:6}" fill="${col}" opacity=".35"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${last?4.2:3}" fill="${col}"${last?' class="cn-new-star"':''}/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="1.1" fill="#fff"/>`}).join('');
+  const ln=sh.E.map(([a,b])=>`<line x1="${sh.pts[a].x.toFixed(1)}" y1="${sh.pts[a].y.toFixed(1)}" x2="${sh.pts[b].x.toFixed(1)}" y2="${sh.pts[b].y.toFixed(1)}" stroke="rgba(226,222,245,.5)" stroke-width="1.2"/>`).join('');
+  return `<svg viewBox="${-R} ${-R} ${R*2} ${R*2}" class="cn-mini" aria-hidden="true">${ln}${st}</svg>`}
+function openCnMilestone(ms){openDlg(`<div class="cn-new"><div class="cn-sky">${cnMiniSVG(ms.tag)}</div><p class="cn-kick">✦ ${esc(ms.kind==='new'?t('cnNewT'):t('cnGrowT'))}</p><h2>${esc(ms.tag)}</h2><p class="note">${esc(ms.kind==='new'?t('cnNewP',ms.tag):t('cnGrowP',ms.tag,ms.n))}</p><div class="actions" style="justify-content:center"><button class="btn primary" data-act="cn-go" data-v="${esc(ms.tag)}">${esc(t('cnSee'))}</button><button class="btn quiet" data-act="close">${esc(t('close'))}</button></div></div>`)}
 
 
 const FONT_KEYS=['clasica','libro','maquina','mano'];
@@ -3185,7 +3336,7 @@ async function saveDraft(){
   const tagIn=$('#ed-tag');if(tagIn&&tagIn.value.trim())addTag(tagIn.value);
   if(!draft.title.trim()&&!draft.text.trim()){edErr=t('errEmpty');renderEditor();return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(draft.date))draft.date=iso(new Date());
-  const isNew=!draft.id;const prev=isNew?null:memOf(draft.id);
+  const isNew=!draft.id;const prev=isNew?null:memOf(draft.id);const prevTags=prev?[...(prev.tags||[])]:[];
   const m={...draft,id:draft.id||mkid('m'),title:draft.title.trim(),source:(draft.source||'').trim(),link:safeLink(draft.link),text:draft.text.trim(),createdAt:prev?.createdAt||Date.now(),updatedAt:Date.now()};
   if(!typeOf(m.type).src)m.source='';
   {const fs=typeOf(m.type).fields;if(fs){const o={};fs.forEach(f=>{const v=(m.fields||{})[f.k];if(f.kind==='stars'){if(+v)o[f.k]=+v}else if((v||'').trim())o[f.k]=cut(v.trim(),80)});if(Object.keys(o).length)m.fields=o;else delete m.fields}else delete m.fields}
@@ -3201,7 +3352,8 @@ async function saveDraft(){
   closeDlg();
   const rel=related(m)[0];
   render();
-  if(!(isNew&&openConnections(m)))toast(isNew?(rel?t('tSavedRel',cut(memTitle(rel),30)):t('tSavedN',S.memories.length)):t('tChanged'));
+  const cnm=cnMilestone(m,prevTags);
+  if(cnm)openCnMilestone(cnm);else if(!(isNew&&openConnections(m)))toast(isNew?(rel?t('tSavedRel',cut(memTitle(rel),30)):t('tSavedN',S.memories.length)):t('tChanged'));
   await saveMem(m);for(const o of touched)await saveMem(o);
 }
 async function deleteMem(id){
@@ -3455,7 +3607,7 @@ async function deleteCard(id){S.cards=(S.cards||[]).filter(x=>x.id!==id);saveLoc
 /* ---------- Compartir cualquier cosa: recuerdo, día, conexión, estadística ---------- */
 let shareState=null, shareBlob=null;
 function openShare(kind,data){
-  shareState={kind,data,theme:kind==='sky'?skyThemeNow():(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:'tipo',names:false};
+  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:'tipo',names:false};
   openDlg(`<div class="dlg-head"><h2>${esc(t('shareTitle'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="story-prev"><img id="share-img" alt="${esc(t('storyAlt'))}"></div>
   <p class="note" style="text-align:center;font-size:13.5px;margin:8px auto 0;max-width:34ch">${esc(t('shareNote'))}</p>
@@ -3565,14 +3717,14 @@ async function drawShare(){
     });
     footer();
   }else if(s.kind==='sky'){
-    const L=skyLast;if(!L)return;const C=skyColors(s.theme);
+    const L=skyShareL||skyLast;if(!L)return;const C=skyColors(s.theme);
     x.fillStyle=C.bg;x.fillRect(0,0,W,H);
     let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};for(let i=0;i<420;i++){x.fillStyle=C.dust;x.beginPath();x.arc(rnd()*W,rnd()*H,0.8+rnd()*2.2,0,Math.PI*2);x.fill()}
     const TXs=s.theme==='dark'?'#EFECF7':'#26233D',MUs=s.theme==='dark'?'#A9A4C0':'#6C6884';
     x.fillStyle=MUs;x.font=`48px ${serif}`;x.fillText(t('brand'),90,150);
-    x.fillStyle=TXs;x.font=`130px ${serif}`;x.fillText(t('skyCardTitle'),90,330);
-    x.fillStyle=MUs;x.font=`500 38px ${sans}`;wrapLines(x,cap(L.label),900,2).forEach((l,i)=>x.fillText(l,90,410+i*48));
-    const cn=skyLayout(L.nodes.map(n=>n.m),L.edges,'card');let bx0=Infinity,by0=Infinity,bx1=-Infinity,by1=-Infinity;cn.forEach(n=>{bx0=Math.min(bx0,n.x);by0=Math.min(by0,n.y);bx1=Math.max(bx1,n.x);by1=Math.max(by1,n.y)});
+    x.fillStyle=TXs;x.font=`130px ${serif}`;x.fillText(L.cnName?('✦ '+L.cnName):t('skyCardTitle'),90,330);
+    x.fillStyle=MUs;x.font=`500 38px ${sans}`;wrapLines(x,L.cnName?t('skyCnStars',L.n):cap(L.label),900,2).forEach((l,i)=>x.fillText(l,90,410+i*48));
+    const cn=L.cardPos||skyLayout(L.nodes.map(n=>n.m),L.edges,'card');let bx0=Infinity,by0=Infinity,bx1=-Infinity,by1=-Infinity;cn.forEach(n=>{bx0=Math.min(bx0,n.x);by0=Math.min(by0,n.y);bx1=Math.max(bx1,n.x);by1=Math.max(by1,n.y)});
     const bw=Math.max(bx1-bx0,1),bh=Math.max(by1-by0,1);const AX=130,AY=520,AW=820,AH=1120;const sc=Math.min(AW/bw,AH/bh);const ox=AX+(AW-bw*sc)/2,oy=AY+(AH-bh*sc)/2;
     const P=(n)=>{const c=cn[L.nodes.indexOf(n)];return [ox+(c.x-bx0)*sc,oy+(c.y-by0)*sc]};
     L.edges.forEach(e=>{const [ax,ay]=P(L.nodes[e.a]),[bx,by]=P(L.nodes[e.b]);x.strokeStyle=e.strong?C.strong:(e.color?rgba(e.color,C.lineA):C.line);x.lineWidth=e.strong?4:2.6;x.setLineDash(e.strong?[]:[6,10]);x.lineCap='round';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()});x.setLineDash([]);
@@ -3720,8 +3872,8 @@ function filmFrame(cv,ts){
 /* ---------- Vídeo de la constelación: el cielo se dibuja recuerdo a recuerdo (Plus) ---------- */
 async function openSkyFilm(){
   if(!isPlus()){goPlus('skyfilm');return}
-  const L=skyLast;if(!L||L.nodes.length<2){toast(t('skyMin'));return}
-  const N=L.nodes.length;const cn=skyLayout(L.nodes.map(n=>n.m),L.edges,'card');
+  const L=skyShareL||skyLast;if(!L||L.nodes.length<2){toast(t('skyMin'));return}
+  const N=L.nodes.length;const cn=L.cardPos||skyLayout(L.nodes.map(n=>n.m),L.edges,'card');
   const ord=L.nodes.map((n,i)=>i).sort((a,b)=>L.nodes[a].m.date.localeCompare(L.nodes[b].m.date)||(L.nodes[a].m.createdAt||0)-(L.nodes[b].m.createdAt||0));
   const appear=new Array(N);ord.forEach((i,p)=>appear[i]=p);
   const phIdx=L.nodes.map((n,i)=>i).filter(i=>(L.nodes[i].m.photos||[]).length).sort((a,b)=>L.nodes[b].deg-L.nodes[a].deg).slice(0,14);
@@ -5083,13 +5235,17 @@ document.addEventListener('click',e=>{
     case 'card-film':openCardFilm(id);break;
     case 'card-download':shareCard(id,true);break;
     case 'card-del':armed(b,()=>deleteCard(id));break;
-    case 'sky-period':skyPeriod={kind:v};render();break;
+    case 'sky-period':skyPeriod={kind:v};skyCn=null;render();break;
     case 'sky-theme':S.settings.skyTheme=v;savePalette();render();break;
     case 'sky-zoom':{const svg=$('#skysvg');if(!svg||!skyLast)break;if(v==='reset'){skyView={z:1,tx:0,ty:0};skyApply();break}const bb=skyLast.bbox;skyZoomAt({x:bb.x+bb.w/2,y:bb.y+bb.h/2},skyView.z*(v==='in'?1.6:1/1.6));break}
     case 'sky-clear':skySelect(null);break;
     case 'sky-step':skyStep(+v);break;
-    case 'sky-make':if(skyLast)openShare('sky',{});break;
-    case 'sky-film':openSkyFilm();break;
+    case 'sky-make':if(skyLast){skyShareL=skyLast.v2&&skyCn!=null?skyCnL(skyCn):null;openShare('sky',{})}break;
+    case 'sky-make-cn':if(skyLast&&skyLast.v2){skyShareL=skyCnL(+v);openShare('sky',{})}break;
+    case 'sky-cn':{if(!skyLast||!skyLast.v2)break;skyCn=v===''?null:+v;skySel=null;skyRing=null;sky2DrawThreads(null);document.querySelectorAll('.sky-cns .chip').forEach(c=>c.setAttribute('aria-pressed',String((c.dataset.v===''&&skyCn==null)||c.dataset.v===String(skyCn))));
+      if(skyCn==null){const b=$('#skyinfo');if(b)b.hidden=true;sky2Fly({z:1,tx:0,ty:0})}else{sky2FocusCn(skyCn);const ch=document.querySelector(`.sky-cns .chip[data-v="${skyCn}"]`);if(ch)ch.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}break}
+    case 'cn-go':{closeDlg();filters=NOFILTER();skyPeriod={kind:'all'};skyCn=null;archMode='constelacion';go('archivo');setTimeout(()=>{if(skyLast&&skyLast.v2){const i=skyLast.cons.findIndex(c=>c.tag===v);if(i>=0){skyCn=i;document.querySelectorAll('.sky-cns .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===String(i))));sky2FocusCn(i);const el=$('#sky');if(el)el.scrollIntoView({block:'center'})}}},350);break}
+    case 'sky-film':skyShareL=skyLast&&skyLast.v2&&skyCn!=null?skyCnL(skyCn):null;openSkyFilm();break;
     case 'recap-skip':if(film){const tl=filmTimeline();film.ended=true;film.playing=false;film.paused=tl.total-0.001;filmRefresh()}break;
     case 'recap-again':if(film){film.ended=false;filmStart()}break;
     case 'recap-share':if(film&&film.recap&&film.recap.cardId)shareCard(film.recap.cardId);break;
