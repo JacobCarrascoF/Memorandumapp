@@ -728,6 +728,9 @@ body.sky-fs nav.tabs,body.sky-fs header.top{visibility:hidden}
 .rm-txt strong{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
 .rm-txt em{font-family:var(--serif);font-size:15.5px;color:color-mix(in srgb,var(--ink) 75%,var(--muted))}
 
+.disc{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 8px 10px 14px;margin:0 0 16px}
+.disc-ic{font-size:18px;color:var(--accent);flex:none}.disc-tx{flex:1;min-width:0;font-size:14px;line-height:1.35}.disc-tx small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.disc .btn.sm{flex:none;padding:7px 14px;font-size:14px}.disc-x{flex:none;border:0;background:none;color:var(--muted);font-size:15px;width:30px;height:30px;border-radius:50%;cursor:pointer}
 .nz-line{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;margin:0 0 16px;font-size:14px;min-height:40px}
 .nz-line>i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
 .nz-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -918,7 +921,7 @@ es:{
   cardsEmpty:'Todavía no has guardado ninguna. Puedes crearlas desde un recuerdo, un día, el Informe o el mapa.',
   cardShare:'Compartir', cardDownload:'Descargar', tCardDeleted:'Tarjeta borrada.', tCardErr:'No he podido guardar la imagen.',
   cardKinds:{dual:'Juntos',sky:'Cielo',story:'Periodo',mem:'Recuerdo',day:'Día',conn:'Conexión',stat:'Estadística',map:'Mapa',reloj:'Gráfico',diario:'Diario'},
-  skyAllCn:'Todo el cielo', skyCnHint:'Cada constelación nace de una etiqueta que has puesto a 3 recuerdos o más. Toca una estrella para viajar por sus hilos.', skyCnFb:'Aún no tienes constelaciones: pon la misma etiqueta a 3 recuerdos y nacerá la primera. Mientras, tus estrellas se agrupan por emoción.', skyCnStars:n=>n===1?'1 estrella':`${n} estrellas`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella para ver sus hilos.', skyCnMake:'Crear imagen', skyThreadsBase:n=>n===1?'1 hilo · desliza para viajar':`${n} hilos · desliza para viajar`, skyThreadsNone:'Sin hilos todavía: ponle una etiqueta o enlázalo.', cnNewT:'Nueva constelación', cnGrowT:'Tu constelación crece', cnNewP:tg=>`Tus recuerdos con «${tg}» ya forman una constelación.`, cnGrowP:(tg,n)=>`«${tg}» ya tiene ${n} estrellas.`, cnSee:'Verla en el cielo', skyAll:'Siempre', skyMonth:'Este mes', skyYear:'Este año', skyShowing:'Mostrando', skyAllLbl:'todos tus recuerdos', skyZoomIn:'Acercar', skyZoomOut:'Alejar', skyReset:'Ver todo',
+  discKick:'Descubre', discTry:'Probar', discLbl:'Trucos en Hoy', discHint:'Un truco al día para descubrir lo que puede hacer la app.', discT:{cn:'Pon la misma etiqueta a 3 recuerdos y nacerá tu primera constelación.',flt:'Toca los tres círculos de colores de arriba y desliza: son filtros para ver tus emociones de otra manera.',inf:'En el Informe, toca un color o una barra y verás los recuerdos que hay detrás.',td:'Activa «Tu día»: una intención por la mañana, un balance por la noche y una línea de gratitud.',dy:'Relee tus recuerdos como en una libreta: abre «Tu diario».',lib:'En Paleta, «Emociones sugeridas» tiene más de 60 emociones agrupadas por familias.',photo:'Al guardar un recuerdo, «Hacer foto» abre la cámara al momento.',link:'Enlaza un recuerdo con otro desde su ficha: así se crean hilos en tus constelaciones.',card:'Convierte tu semana en una imagen para stories desde el Informe.'}, skyAllCn:'Todo el cielo', skyCnHint:'Cada constelación nace de una etiqueta que has puesto a 3 recuerdos o más. Toca una estrella para viajar por sus hilos.', skyCnFb:'Aún no tienes constelaciones: pon la misma etiqueta a 3 recuerdos y nacerá la primera. Mientras, tus estrellas se agrupan por emoción.', skyCnStars:n=>n===1?'1 estrella':`${n} estrellas`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella para ver sus hilos.', skyCnMake:'Crear imagen', skyThreadsBase:n=>n===1?'1 hilo · desliza para viajar':`${n} hilos · desliza para viajar`, skyThreadsNone:'Sin hilos todavía: ponle una etiqueta o enlázalo.', cnNewT:'Nueva constelación', cnGrowT:'Tu constelación crece', cnNewP:tg=>`Tus recuerdos con «${tg}» ya forman una constelación.`, cnGrowP:(tg,n)=>`«${tg}» ya tiene ${n} estrellas.`, cnSee:'Verla en el cielo', skyAll:'Siempre', skyMonth:'Este mes', skyYear:'Este año', skyShowing:'Mostrando', skyAllLbl:'todos tus recuerdos', skyZoomIn:'Acercar', skyZoomOut:'Alejar', skyReset:'Ver todo',
   skyOpen:'Abrir', skyMake:'Crear imagen de este cielo', skyCardTitle:'Mi cielo', skyStats:(n,c)=>`${n} recuerdos y ${c} conexiones`, inclNames:'Incluir los nombres', seeSky:'Ver su cielo',
   legalLink:'Aviso legal, privacidad y condiciones',
   shareBtn:'Crear imagen', shareTitle:'Crear una imagen', shareNote:'La imagen se crea en tu móvil y se guarda en tus tarjetas. Nada sale de aquí hasta que tú decidas compartirla.', dyBtnLbl:'Botón «Tu diario» en Hoy', dyBtnHint:'Si lo ocultas, tu diario sigue en Archivo.', shareShowLbl:'Botones para crear imágenes', shareShowOn:'Mostrar', shareShowOff:'Ocultar', shareShowHint:'Si los ocultas, no aparecerán en los recuerdos, los días, el informe ni las estadísticas.', inclPhoto:'Incluir la foto', inclQuote:'Incluir la cita', inclText:'Incluir lo que escribí',
@@ -1156,7 +1159,7 @@ en:{
   cardsEmpty:"You haven't saved any yet. You can create them from a memory, a day, the Report or the map.",
   cardShare:'Share', cardDownload:'Download', tCardDeleted:'Card deleted.', tCardErr:"I couldn't save the image.",
   cardKinds:{dual:'Together',sky:'Sky',story:'Period',mem:'Memory',day:'Day',conn:'Connection',stat:'Statistic',map:'Map',reloj:'Chart',diario:'Diary'},
-  skyAllCn:'Whole sky', skyCnHint:'Each constellation is born from a tag you’ve used on 3 memories or more. Tap a star to travel along its threads.', skyCnFb:'No constellations yet: give 3 memories the same tag and the first one will appear. Meanwhile, your stars are grouped by emotion.', skyCnStars:n=>n===1?'1 star':`${n} stars`, skyCnSpan:(a,b)=>`from ${a} to ${b}`, skyCnTap:'Tap a star to see its threads.', skyCnMake:'Create image', skyThreadsBase:n=>n===1?'1 thread · swipe to travel':`${n} threads · swipe to travel`, skyThreadsNone:'No threads yet: give it a tag or link it.', cnNewT:'New constellation', cnGrowT:'Your constellation is growing', cnNewP:tg=>`Your memories tagged “${tg}” now form a constellation.`, cnGrowP:(tg,n)=>`“${tg}” now has ${n} stars.`, cnSee:'See it in the sky', skyAll:'All time', skyMonth:'This month', skyYear:'This year', skyShowing:'Showing', skyAllLbl:'all your memories', skyZoomIn:'Zoom in', skyZoomOut:'Zoom out', skyReset:'Show all',
+  discKick:'Discover', discTry:'Try it', discLbl:'Tips on Today', discHint:'One tip a day to discover what the app can do.', discT:{cn:'Give 3 memories the same tag and your first constellation will be born.',flt:'Tap the three coloured circles at the top and swipe: they’re filters to see your emotions differently.',inf:'In the Report, tap a colour or a bar to see the memories behind it.',td:'Turn on “Your day”: an intention in the morning, a review at night and a line of gratitude.',dy:'Reread your memories like a notebook: open “Your diary”.',lib:'In Palette, “Suggested emotions” has over 60 emotions grouped by family.',photo:'When saving a memory, “Take photo” opens the camera straight away.',link:'Link one memory to another from its page: that creates threads in your constellations.',card:'Turn your week into an image for stories from the Report.'}, skyAllCn:'Whole sky', skyCnHint:'Each constellation is born from a tag you’ve used on 3 memories or more. Tap a star to travel along its threads.', skyCnFb:'No constellations yet: give 3 memories the same tag and the first one will appear. Meanwhile, your stars are grouped by emotion.', skyCnStars:n=>n===1?'1 star':`${n} stars`, skyCnSpan:(a,b)=>`from ${a} to ${b}`, skyCnTap:'Tap a star to see its threads.', skyCnMake:'Create image', skyThreadsBase:n=>n===1?'1 thread · swipe to travel':`${n} threads · swipe to travel`, skyThreadsNone:'No threads yet: give it a tag or link it.', cnNewT:'New constellation', cnGrowT:'Your constellation is growing', cnNewP:tg=>`Your memories tagged “${tg}” now form a constellation.`, cnGrowP:(tg,n)=>`“${tg}” now has ${n} stars.`, cnSee:'See it in the sky', skyAll:'All time', skyMonth:'This month', skyYear:'This year', skyShowing:'Showing', skyAllLbl:'all your memories', skyZoomIn:'Zoom in', skyZoomOut:'Zoom out', skyReset:'Show all',
   skyOpen:'Open', skyMake:'Create an image of this sky', skyCardTitle:'My sky', skyStats:(n,c)=>`${n} memories and ${c} connections`, inclNames:'Include the names', seeSky:'See its sky',
   legalLink:'Legal notice, privacy and terms',
   shareBtn:'Create image', shareTitle:'Create an image', shareNote:'The image is created on your phone and kept in your cards. Nothing leaves here until you decide to share it.', dyBtnLbl:'“Your diary” button on Today', dyBtnHint:'If you hide it, your diary is still in Archive.', shareShowLbl:'Buttons to create images', shareShowOn:'Show', shareShowOff:'Hide', shareShowHint:"If you hide them, they won't appear in memories, days, the report or statistics.", inclPhoto:'Include the photo', inclQuote:'Include the quote', inclText:'Include what I wrote',
@@ -1394,7 +1397,7 @@ ca:{
   cardsEmpty:"Encara no n'has desat cap. Les pots crear des d'un record, un dia, l'Informe o el mapa.",
   cardShare:'Compartir', cardDownload:'Descarrega', tCardDeleted:'Targeta esborrada.', tCardErr:"No he pogut desar la imatge.",
   cardKinds:{dual:'Junts',sky:'Cel',story:'Període',mem:'Record',day:'Dia',conn:'Connexió',stat:'Estadística',map:'Mapa',reloj:'Gràfic',diario:'Diari'},
-  skyAllCn:'Tot el cel', skyCnHint:'Cada constel·lació neix d’una etiqueta que has posat a 3 records o més. Toca una estrella per viatjar pels seus fils.', skyCnFb:'Encara no tens constel·lacions: posa la mateixa etiqueta a 3 records i naixerà la primera. Mentrestant, les teves estrelles s’agrupen per emoció.', skyCnStars:n=>n===1?'1 estrella':`${n} estrelles`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella per veure’n els fils.', skyCnMake:'Crea una imatge', skyThreadsBase:n=>n===1?'1 fil · llisca per viatjar':`${n} fils · llisca per viatjar`, skyThreadsNone:'Encara sense fils: posa-li una etiqueta o enllaça’l.', cnNewT:'Nova constel·lació', cnGrowT:'La teva constel·lació creix', cnNewP:tg=>`Els teus records amb «${tg}» ja formen una constel·lació.`, cnGrowP:(tg,n)=>`«${tg}» ja té ${n} estrelles.`, cnSee:'Veure-la al cel', skyAll:'Sempre', skyMonth:'Aquest mes', skyYear:'Aquest any', skyShowing:'Mostrant', skyAllLbl:'tots els teus records', skyZoomIn:'Apropa', skyZoomOut:'Allunya', skyReset:"Veure-ho tot",
+  discKick:'Descobreix', discTry:'Prova-ho', discLbl:'Trucs a Avui', discHint:'Un truc al dia per descobrir tot el que pot fer l’app.', discT:{cn:'Posa la mateixa etiqueta a 3 records i naixerà la teva primera constel·lació.',flt:'Toca els tres cercles de colors de dalt i llisca: són filtres per veure les teves emocions d’una altra manera.',inf:'A l’Informe, toca un color o una barra i veuràs els records que hi ha darrere.',td:'Activa «El teu dia»: una intenció al matí, un balanç a la nit i una línia de gratitud.',dy:'Rellegeix els teus records com en una llibreta: obre «El teu diari».',lib:'A Paleta, «Emocions suggerides» té més de 60 emocions agrupades per famílies.',photo:'En desar un record, «Fes una foto» obre la càmera al moment.',link:'Enllaça un record amb un altre des de la seva fitxa: així es creen fils a les teves constel·lacions.',card:'Converteix la teva setmana en una imatge per a stories des de l’Informe.'}, skyAllCn:'Tot el cel', skyCnHint:'Cada constel·lació neix d’una etiqueta que has posat a 3 records o més. Toca una estrella per viatjar pels seus fils.', skyCnFb:'Encara no tens constel·lacions: posa la mateixa etiqueta a 3 records i naixerà la primera. Mentrestant, les teves estrelles s’agrupen per emoció.', skyCnStars:n=>n===1?'1 estrella':`${n} estrelles`, skyCnSpan:(a,b)=>`de ${a} a ${b}`, skyCnTap:'Toca una estrella per veure’n els fils.', skyCnMake:'Crea una imatge', skyThreadsBase:n=>n===1?'1 fil · llisca per viatjar':`${n} fils · llisca per viatjar`, skyThreadsNone:'Encara sense fils: posa-li una etiqueta o enllaça’l.', cnNewT:'Nova constel·lació', cnGrowT:'La teva constel·lació creix', cnNewP:tg=>`Els teus records amb «${tg}» ja formen una constel·lació.`, cnGrowP:(tg,n)=>`«${tg}» ja té ${n} estrelles.`, cnSee:'Veure-la al cel', skyAll:'Sempre', skyMonth:'Aquest mes', skyYear:'Aquest any', skyShowing:'Mostrant', skyAllLbl:'tots els teus records', skyZoomIn:'Apropa', skyZoomOut:'Allunya', skyReset:"Veure-ho tot",
   skyOpen:'Obre', skyMake:"Crea una imatge d'aquest cel", skyCardTitle:'El meu cel', skyStats:(n,c)=>`${n} records i ${c} connexions`, inclNames:'Inclou els noms', seeSky:'Veure el seu cel',
   legalLink:'Avís legal, privacitat i condicions',
   shareBtn:'Crea una imatge', shareTitle:'Crea una imatge', shareNote:"La imatge es crea al teu mòbil i es desa a les teves targetes. Res no surt d'aquí fins que tu decideixis compartir-la.", dyBtnLbl:'Botó «El teu diari» a Avui', dyBtnHint:'Si l’amagues, el teu diari continua a Arxiu.', shareShowLbl:'Botons per crear imatges', shareShowOn:'Mostra', shareShowOff:'Amaga', shareShowHint:'Si els amagues, no apareixeran als records, als dies, a l’informe ni a les estadístiques.', inclPhoto:'Inclou la foto', inclQuote:'Inclou la cita', inclText:'Inclou el que vaig escriure',
@@ -1711,7 +1714,7 @@ function libName(x){const l=lang();return l==='ca'?x[3]:l==='en'?x[4]:x[2]}
 function libHas(n){n=n.toLowerCase();return S.emotions.some(e=>e.name.trim().toLowerCase()===n)}
 function libHTML(){const grp=(title,items,col)=>`<div class="lib-fam"><h4>${col?`<i style="background:${col}"></i>`:''}${esc(title)}</h4><div class="row">${items.map(x=>{const n=libName(x),has=libHas(n),c=lensColor({fam:x[0],lvl:x[1]},'plut');return `<button class="chip" style="--c:${c}" data-act="lib-add" data-v="${LIB.indexOf(x)}" aria-pressed="${has}"${has?' disabled':''}><i></i>${esc(n)}${has?' ✓':''}</button>`}).join('')}</div></div>`;
   return FAM_IDS.map(f=>grp(cap(famName(f)),LIB.filter(x=>x[0]===f),FAM[f].c)).join('')+grp(t('libMix'),LIB.filter(x=>Array.isArray(x[0])))}
-function openLib(){openDlg(`<div class="dlg-head"><h2>${esc(t('libBtn'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div><p class="note" style="margin:6px 0 14px">${esc(t('libLead'))}</p><div id="lib-body">${libHTML()}</div>`)}
+function openLib(){S.settings.usedLib=true;openDlg(`<div class="dlg-head"><h2>${esc(t('libBtn'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div><p class="note" style="margin:6px 0 14px">${esc(t('libLead'))}</p><div id="lib-body">${libHTML()}</div>`)}
 function libAdd(i){const x=LIB[i];if(!x)return;const n=libName(x);if(libHas(n))return;const ne={id:mkid('e-'),name:n,color:lensColor({fam:x[0],lvl:x[1]},'plut'),fam:x[0],lvl:x[1]};S.emotions.push(ne);savePalette();toast(t('tLibAdd',n));const b=$('#lib-body');if(b)b.innerHTML=libHTML();render()}
 function lensStats(){const since=iso(addDays(new Date(),-30));const ms=vis().filter(m=>m.date>=since);const c={};let tot=0,V=0,A=0,n=0;
   ms.forEach(m=>(m.emotions||[]).forEach((id,i)=>{const f=emoFam(emo(id));if(!f)return;const w=i===0?1:.5;const fs=Array.isArray(f.fam)?f.fam:[f.fam];fs.forEach(x=>{if(!FAM[x])return;const k=LENS==='ek'?FAM[x].ek:x;c[k]=(c[k]||0)+w/fs.length;tot+=w/fs.length;V+=FAM[x].v*w;A+=(FAM[x].a+(f.lvl-1)*.3)*w;n+=w})}));
@@ -2298,6 +2301,36 @@ function nudgesOn(){return !(S.settings&&S.settings.nudges===false)}
 function streakRun(){const today=iso(new Date());const me=S.settings.deviceId;const days=new Set(S.memories.filter(m=>!(m.origin&&me&&m.origin!==me)).map(m=>m.date));const now=fromIso(today),ago=d=>iso(addDays(now,-d));let k=days.has(today)?0:1,run=0;while(days.has(ago(k+run)))run++;return {run,today:days.has(today)}}
 function streakHTML(){if(!nudgesOn()||!S.memories.length)return '';const st=streakRun();if(st.run<2)return '';return ` <span class="streak" title="${esc(st.today?t('nzStreak',st.run):t('nzStreakToday',st.run))}">· 🔥 ${esc(t('streakShort',st.run))}</span>`}
 function nzLine(c,txt,act,lbl,closeAct,closeLbl){return `<div class="nz-line" style="--c:${c}"><i aria-hidden="true"></i><span class="nz-t">${txt}</span>${act?`<button class="nz-go" ${act}>${esc(lbl)}</button>`:''}<button class="nz-x" data-act="${closeAct}" aria-label="${esc(closeLbl)}" title="${esc(closeLbl)}">✕</button></div>`}
+/* ---------- Descubre: un truco al día para conocer la app ---------- */
+const DISC=[
+ {k:'cn',done:()=>{const c={};S.memories.forEach(m=>(m.tags||[]).forEach(x=>c[x]=(c[x]||0)+1));return Object.values(c).some(n=>n>=3)}},
+ {k:'flt',done:()=>S.settings.lensLast!=null},
+ {k:'inf',done:()=>!!S.settings.usedInfGo},
+ {k:'td',done:()=>tdOn()},
+ {k:'dy',done:()=>!!S.settings.usedDy},
+ {k:'lib',done:()=>!!S.settings.usedLib},
+ {k:'photo',done:()=>S.memories.some(m=>(m.photos||[]).length)},
+ {k:'link',done:()=>S.memories.some(m=>(m.links||[]).length)},
+ {k:'card',done:()=>(S.cards||[]).length>0}];
+function discOn(){return S.settings.disc!==false}
+function discTip(){if(!discOn()||vis().length<2)return null;const today=iso(new Date());if(S.settings.discClosed===today)return null;
+  const seen=new Set(S.settings.discSeen||[]);const d=S.settings.discDay;
+  if(d&&d.d===today){const x=DISC.find(z=>z.k===d.k);if(x&&!seen.has(x.k)&&!x.done())return x}
+  const x=DISC.find(z=>!seen.has(z.k)&&!z.done());if(!x)return null;S.settings.discDay={d:today,k:x.k};try{saveLocal()}catch(e){}return x}
+function discHTML(){const x=discTip();if(!x)return '';
+  return `<div class="disc"><span class="disc-ic" aria-hidden="true">✦</span><div class="disc-tx"><small>${esc(t('discKick'))}</small><span>${esc(t('discT')[x.k])}</span></div><button class="btn sm" data-act="disc-go" data-v="${x.k}">${esc(t('discTry'))}</button><button class="disc-x" data-act="disc-x" data-v="${x.k}" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">✕</button></div>`}
+function discMark(k){const s0=new Set(S.settings.discSeen||[]);s0.add(k);S.settings.discSeen=[...s0];S.settings.discClosed=iso(new Date());saveLocal()}
+function fireAct(act,v,id){const b=document.createElement('button');b.dataset.act=act;if(v!=null)b.dataset.v=v;if(id)b.dataset.id=id;b.hidden=true;document.body.appendChild(b);b.click();b.remove()}
+function discGo(k){discMark(k);
+  if(k==='cn'){filters=NOFILTER();archMode='constelacion';skyCn=null;go('archivo')}
+  else if(k==='flt'){render();setTimeout(()=>fireAct('flt'),50)}
+  else if(k==='inf'){rep={period:'mes',offset:0};infTab='res';go('informe')}
+  else if(k==='td'){fireAct('td-try')}
+  else if(k==='dy'){render();fireAct('dy-open','all')}
+  else if(k==='lib'){go('paleta');openLib()}
+  else if(k==='photo'){render();fireAct('new')}
+  else if(k==='link'){const m=sorted(vis())[0];render();if(m)fireAct('open',null,m.id)}
+  else if(k==='card'){rep={period:'semana',offset:0};infTab='res';go('informe');setTimeout(()=>fireAct('inf-create'),80)}}
 function nudgeHTML(){
   if(backupDue())return nzLine('var(--accent)',esc(t('bkDueShort')),'data-act="export"',t('saveShort'),'backup-later',t('later'));
   {const wc=recapWeekCand();if(wc){const c={};wc.ms.forEach(m=>{const id=(m.emotions||[])[0];if(emo(id))c[id]=(c[id]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return nzLine(top?emo(top[0]).color:'var(--accent)',esc(t('nzRecapWeek')),'data-act="recap-week"',t('nzSee'),'recap-week-x',t('close'))}}
@@ -2325,7 +2358,7 @@ function vHoy(){
   const nm=(S.profile.name||'').trim();
   let h=`<div class="arch-head hoy-head"><h1 class="greet">${t('hello',new Date().getHours())}${nm?', '+esc(nm):''}.</h1>${vis().length&&showDyBtn()?`<button class="dy-cta" data-act="dy-open" data-v="all" aria-label="${esc(t('diaryOpen'))}"><i class="nb" aria-hidden="true"></i><span>${esc(t('diaryTitle'))}</span></button>`:''}</div>
   <p class="today-date">${esc(cap(fmt(today,{weekday:'long',day:'numeric',month:'long'})))}${streakHTML()}</p>
-  ${photoLostHTML()}${S.memories.length?nudgeHTML():''}
+  ${photoLostHTML()}${S.memories.length?nudgeHTML():''}${discHTML()}
   <div class="strip${grow?' grow':''}" aria-label="${esc(t('stripCap'))}">${stripHTML()}</div>
   <div class="strip-cap"><span>${t('stripCap')}</span><span>${t('today')}</span></div>${rumboHTML(grow)}
   ${tdCardHTML()}
@@ -2629,7 +2662,7 @@ function skyCons(ms){
   const groups=new Map();let loose=[];let fb=false;
   ms.forEach(m=>{const tg=(m.tags||[]).filter(x=>cnt[x]>=3).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b))[0];if(tg){if(!groups.has(tg))groups.set(tg,[]);groups.get(tg).push(m)}else loose.push(m)});
   let cons=[...groups.entries()].map(([k,v])=>({key:'#'+k,tag:k,name:k,ms:v}));
-  cons.filter(c=>c.ms.length<2).forEach(c=>loose.push(...c.ms));cons=cons.filter(c=>c.ms.length>=2);
+  cons.filter(c=>c.ms.length<3).forEach(c=>loose.push(...c.ms));cons=cons.filter(c=>c.ms.length>=3);
   if(!cons.length){fb=true;loose=[];const g=new Map();ms.forEach(m=>{const e=emo((m.emotions||[])[0]);const k=e?e.id:'_';if(!g.has(k))g.set(k,[]);g.get(k).push(m)});
     cons=[...g.entries()].filter(([k,v])=>k!=='_'&&v.length>=3).map(([k,v])=>({key:'e:'+k,emo:k,name:emo(k).name,ms:v}));
     const inC=new Set(cons.flatMap(c=>c.ms.map(m=>m.id)));ms.forEach(m=>{if(!inC.has(m.id))loose.push(m)})}
@@ -2919,6 +2952,7 @@ function lookBody(){
   <div class="ps-sub">${esc(t('langTitle'))}</div>${langChips()}
   <div class="ps-sub" style="margin-bottom:0">${esc(t('psShow'))}</div>
   ${swRow(t('dyBtnLbl'),t('dyBtnHint'),'dy-btn',showDyBtn())}
+  ${swRow(t('discLbl'),t('discHint'),'disc-set',discOn())}
   ${swRow(t('fltKeepLbl'),t('fltKeepHint'),'flt-keep-set',!!S.settings.lensKeep)}
   ${swRow(t('shareShowLbl'),t('shareShowHint'),'share-show',showShare())}
   ${swRow(t('tdSetLbl'),t('tdSetHint'),'td-show',tdOn())}${tdOn()?tdRemHTML():''}
@@ -3007,7 +3041,7 @@ function discovered(ms){
 let infTab='res';
 let infR=null;
 function legendBtns(emos){return emos.map(x=>`<button class="lg-b" style="--c:${x.e.color}" data-act="inf-go" data-k="emotion" data-v="${x.e.id}"><i></i>${esc(x.e.name)} ${Math.round(x.share*100)}%</button>`).join('')}
-function infGo(el){const k=el.dataset.k;if(!infR)return;let sp={s:infR.s,e:infR.e,label:infR.label};if(k==='span'){const a=el.dataset.s,z=el.dataset.e;sp={s:a,e:z,label:a===z?fmt(a):fmt(a)+' – '+fmt(z)}}const f={...NOFILTER(),span:sp};if(k!=='span')f[k]=el.dataset.v;filters=f;go('archivo')}
+function infGo(el){S.settings.usedInfGo=true;const k=el.dataset.k;if(!infR)return;let sp={s:infR.s,e:infR.e,label:infR.label};if(k==='span'){const a=el.dataset.s,z=el.dataset.e;sp={s:a,e:z,label:a===z?fmt(a):fmt(a)+' – '+fmt(z)}}const f={...NOFILTER(),span:sp};if(k!=='span')f[k]=el.dataset.v;filters=f;go('archivo')}
 function vInforme(){
   const r=range(rep.period,rep.offset),st=stats(r);infR=r;
   const ps=stats(range(rep.period,rep.offset-1));
@@ -5120,7 +5154,7 @@ document.addEventListener('click',e=>{
     case 'sim-pairs-hide':S.settings.simPairsHide=true;savePalette();render();break;
     case 'rj-see':rjSee();break;
     case 'rj-how':rjHow();break;
-    case 'dy-open':dyOpen(v==='all');break;
+    case 'dy-open':S.settings.usedDy=true;dyOpen(v==='all');break;
     case 'dy-close':dyClose();break;
     case 'dy-prev':dyGo(dy.i-1,-1);break;
     case 'dy-next':dyGo(dy.i+1,1);break;
@@ -5226,6 +5260,9 @@ document.addEventListener('click',e=>{
     case 'eq-l':{eqL=v;const b=$('#eq-body');if(b)b.innerHTML=eqHTML();break}
     case 'flt-keep':{const L=v;const prev={};S.emotions.forEach(e=>{const c=lensColor(e,L);if(c){prev[e.id]=e.color;e.color=c}});S.settings.prevColors=prev;FMODE=false;LENS='';savePalette();closeDlg();render();toast(t('tLensKept'));break}
     case 'flt-keep-set':S.settings.lensKeep=v==='on';savePalette();render();break;
+    case 'disc-go':discGo(v);break;
+    case 'disc-x':discMark(v);render();break;
+    case 'disc-set':S.settings.disc=v==='on';savePalette();render();break;
     case 'dy-btn':S.settings.dyBtn=v==='on';savePalette();render();break;
     case 'share-show':S.settings.share=v==='on';savePalette();render();break;
     case 'card-save':{const k=b.dataset.k;if(k==='story'){saveCardFromCanvas(window._storyCanvas,{kind:'story',label:storySel?storySel.title:range(rep.period,rep.offset).label})}else if(shareState){const sd=shareState;let label='';if(sd.kind==='mem'){const m=memOf(sd.data);label=m?memTitle(m):''}else if(sd.kind==='day')label=fmt(sd.data);else if(sd.kind==='stat'){const d=sd.data;label=d.mode==='emo'?(emo(d.id)||{}).name:d.mode==='drawer'?(drawerOf(d.id)||{}).name:cap(typeOf(d.id).plural)}else if(sd.kind==='conn'){const a1=memOf(sd.data.a),b1=memOf(sd.data.b);label=a1&&b1?memTitle(a1)+' + '+memTitle(b1):''}else if(sd.kind==='sky')label=skyLast?cap(skyLast.label):'';else if(sd.kind==='dual'){const a=memOf((sd.data.ids||[])[0]);label=a?fmt(a.date):''}saveCardFromCanvas(window._shareCanvas,{kind:sd.kind,label:label||''})}break}
