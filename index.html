@@ -2849,7 +2849,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.36.2';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.36.3';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
@@ -3315,9 +3315,14 @@ function tagSugg(q){q=(q||'').trim().toLowerCase().replace(/^#/,'');const have=x
   if(q){const all=allTags().filter(have);return [...all.filter(x=>x.startsWith(q)),...all.filter(x=>!x.startsWith(q)&&x.includes(q))].slice(0,12)}
   if(tagsAll)return allTags().filter(have).sort((a,b)=>a.localeCompare(b));
   const out=[];[...recentTags().slice(0,5),...allTags()].forEach(x=>{if(have(x)&&!out.includes(x))out.push(x)});return out.slice(0,10)}
-function tagSuggHTML(list,q){const total=allTags().filter(x=>!draft||!draft.tags.includes(x)).length;
-  const more=!q&&total>10?`<button class="chip" data-act="ed-tags-all" style="border-style:dashed">${esc(tagsAll?t('tagsFewer'):t('tagsAll',total))}</button>`:'';
-  return list.length||more?`<div class="${tagsAll&&!q?'row':'hscroll'}" data-hs="tags" style="margin-top:8px;${tagsAll&&!q?'max-height:180px;overflow:auto':''}">${list.map(x=>`<button class="chip" data-act="ed-tag" data-v="${esc(x)}">+ ${esc(x)}</button>`).join('')}${more}</div>`:''}
+function tagSuggHTML(list,q){
+  const chip=x=>`<button class="chip" data-act="ed-tag" data-v="${esc(x)}">+ ${esc(x)}</button>`;
+  if(q)return list.length?`<div class="hscroll" data-hs="tags" style="margin-top:8px">${list.map(chip).join('')}</div>`:'';
+  const have=x=>!draft||!draft.tags.includes(x);
+  const few=[];[...recentTags().slice(0,5),...allTags()].forEach(x=>{if(have(x)&&!few.includes(x)&&few.length<ED_FEW)few.push(x)});
+  const rest=allTags().filter(x=>have(x)&&!few.includes(x));
+  if(!few.length)return '';
+  return `<div class="row ed-few" style="margin-top:8px">${few.map(chip).join('')}${rest.length?`<button class="chip ed-more-btn" data-act="ed-tags-all" aria-expanded="${tagsAll}" aria-label="${esc(tagsAll?t('edLess'):t('edMore',rest.length))}">${tagsAll?'−':'+'+rest.length} <span aria-hidden="true">${tagsAll?'▴':'▾'}</span></button>`:''}</div>${tagsAll&&rest.length?`<div class="ed-drop">${rest.map(chip).join('')}</div>`:''}`}
 function allTags(){const c={};vis().forEach(m=>(m.tags||[]).forEach(x=>c[x]=(c[x]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
 function renderEditor(focusSel){
   const ty=typeOf(draft.type);
