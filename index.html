@@ -2855,7 +2855,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.2';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.3';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
@@ -3634,7 +3634,7 @@ function drawSpecialMem(x,m,s,P){
 const IMG_ICON='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
 const SHARE_ICON='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
 async function quickShare(id,btn){const m=memOf(id);if(!m)return;if(btn)btn.classList.add('busy');
-  try{shareState={kind:'mem',data:id,theme:(shareState&&shareState.theme)||'dark',photo:true,quote:true,text:!m.quote,style:'tipo',names:false};
+  try{shareState={kind:'mem',data:id,theme:(S.settings||{}).shareTheme||(shareState&&shareState.theme)||'dark',photo:true,quote:true,text:!m.quote,style:shareStyleFor('mem',id),names:false};
     await drawShare();const c=window._shareCanvas;const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));if(!blob)throw 0;
     const cid=mkid('c');await IDB.put(cid,blob,'cards');S.cards=[{id:cid,kind:'mem',label:memTitle(m),createdAt:Date.now()},...(S.cards||[])];saveLocal();
     if(btn)btn.classList.remove('busy');
