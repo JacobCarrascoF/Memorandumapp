@@ -350,6 +350,12 @@ ol.care strong{display:block;color:var(--ink);font-weight:600}
 .photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-18px -18px 16px;border-radius:14px 14px 0 0}
 .photos-item{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;background:var(--line)}
 .photos.multi .photos-item{flex-basis:86%}
+.wash.pola{background:#FBF9F4;color:#26233D;--ink:#26233D;--muted:#8A8598;--surface:#FFFFFF;--paper:#FBF9F4;--line:rgba(38,35,61,.13);padding:14px 14px 24px;border-radius:3px;box-shadow:0 14px 34px rgba(20,16,40,.20),0 2px 6px rgba(20,16,40,.08);transform:rotate(-.5deg);margin-left:4px;margin-right:4px}
+.wash.pola .photos{margin:0 0 18px;border-radius:1px}
+.wash.pola .photos-item{aspect-ratio:4/5}
+.wash.pola .detail-title{font-size:30px;margin-top:4px}
+.wash.pola .detail-text{font-size:19px}
+.wash.pola .chip{background:#fff}
 .photo-edit{display:flex;gap:10px;flex-wrap:wrap}
 .ed-few{gap:8px}.ed-more-btn{border-style:dashed;color:var(--muted);padding:4px 10px}
 .ed-drop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-height:220px;overflow:auto}
@@ -922,7 +928,7 @@ es:{
   tImg:'Imagen guardada.', tHold:'Mantén pulsada la imagen para guardarla.', again:'Pulsa otra vez para borrar', againRestore:'Pulsa otra vez para restaurar',
   tpl_aura:'Aura', tpl_paleta:'Paleta', tpl_frase:'Frase', tpl_mosaico:'Mosaico', tpl_foto:'Foto', themeDark:'Oscuro', themeLight:'Claro',
   noPhotoPeriod:'No hay fotos en este periodo. Te enseño otro diseño.', cardTitleX:(p,d)=>p==='mes'?`Mi ${d.month}`:p==='anio'?`Mi ${d.year}`:p==='dia'?'Mi día':'Mi semana',
-  tplClassic:'Clásico', tplSpecial:{libro:'Página',pelicula:'Entrada',cancion:'Vinilo'}, ticketSession:'Sesión',
+  tplClassic:'Clásico', tplPola:'Polaroid', tplSpecial:{libro:'Página',pelicula:'Entrada',cancion:'Vinilo'}, ticketSession:'Sesión',
   cardsMode:'Tarjetas', saveToCards:'Guardar en mis tarjetas', cardSavedTitle:'Guardada en tus tarjetas',
   cardSavedText:'Solo tú puedes verla. Si algún día quieres compartirla, la encontrarás en Archivo > Tarjetas.', seeCards:'Ver mis tarjetas',
   cardsLead:'Las imágenes que creas se guardan aquí, solo en este móvil. Nadie las ve hasta que tú decidas compartirlas.',
@@ -1160,7 +1166,7 @@ en:{
   tImg:'Image saved.', tHold:'Press and hold the image to save it.', again:'Tap again to delete', againRestore:'Tap again to restore',
   tpl_aura:'Aura', tpl_paleta:'Palette', tpl_frase:'Quote', tpl_mosaico:'Mosaic', tpl_foto:'Photo', themeDark:'Dark', themeLight:'Light',
   noPhotoPeriod:"There are no photos in this period. Here is another design.", cardTitleX:(p,d)=>p==='mes'?`My ${d.month}`:p==='anio'?`My ${d.year}`:p==='dia'?'My day':'My week',
-  tplClassic:'Classic', tplSpecial:{libro:'Page',pelicula:'Ticket',cancion:'Vinyl'}, ticketSession:'Screening',
+  tplClassic:'Classic', tplPola:'Polaroid', tplSpecial:{libro:'Page',pelicula:'Ticket',cancion:'Vinyl'}, ticketSession:'Screening',
   cardsMode:'Cards', saveToCards:'Save to my cards', cardSavedTitle:'Saved to your cards',
   cardSavedText:"Only you can see it. If you ever want to share it, you'll find it in Archive > Cards.", seeCards:'See my cards',
   cardsLead:'The images you create are kept here, only on this phone. Nobody sees them until you decide to share them.',
@@ -1398,7 +1404,7 @@ ca:{
   tImg:'Imatge desada.', tHold:'Mantén premuda la imatge per desar-la.', again:'Torna a prémer per esborrar', againRestore:'Torna a prémer per restaurar',
   tpl_aura:'Aura', tpl_paleta:'Paleta', tpl_frase:'Frase', tpl_mosaico:'Mosaic', tpl_foto:'Foto', themeDark:'Fosc', themeLight:'Clar',
   noPhotoPeriod:'No hi ha fotos en aquest període. Et mostro un altre disseny.', cardTitleX:(p,d)=>p==='mes'?`El meu ${d.month}`:p==='anio'?`El meu ${d.year}`:p==='dia'?'El meu dia':'La meva setmana',
-  tplClassic:'Clàssic', tplSpecial:{libro:'Pàgina',pelicula:'Entrada',cancion:'Vinil'}, ticketSession:'Sessió',
+  tplClassic:'Clàssic', tplPola:'Polaroid', tplSpecial:{libro:'Pàgina',pelicula:'Entrada',cancion:'Vinil'}, ticketSession:'Sessió',
   cardsMode:'Targetes', saveToCards:'Desa a les meves targetes', cardSavedTitle:'Desada a les teves targetes',
   cardSavedText:'Només tu la pots veure. Si algun dia la vols compartir, la trobaràs a Arxiu > Targetes.', seeCards:'Veure les meves targetes',
   cardsLead:"Les imatges que crees es desen aquí, només en aquest mòbil. Ningú no les veu fins que tu decideixis compartir-les.",
@@ -2849,7 +2855,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.36.3';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.0';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
@@ -3126,7 +3132,7 @@ function openDetail(id){
   const links=(m.links||[]).map(memOf).filter(Boolean);const rel=related(m);
   openDlg(`<div class="dlg-head"><button class="btn quiet icon-x" data-act="close" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">✕</button><button class="btn primary" data-act="edit" data-id="${m.id}">${t('edit')}</button></div>
   <p class="note det-meta">${m.origin&&m.origin!==myId()&&m.author?esc(t('sdFrom',m.author))+' · ':''}${ty.label}, ${esc(fmt(m.date))}${timeOf(m)?', '+timeOf(m):''}${ds.length?`, ${esc(ds.length>1?t('inDrawers',joinY(ds.map(x=>x.name))):t('inDrawer',ds[0].name))}`:''}</p>
-  <div class="wash" style="--c:${mainColor(m)};margin-top:12px">
+  <div class="wash${(m.photos||[]).length?' pola':''}" style="--c:${mainColor(m)};margin-top:12px">
     ${(m.photos||[]).length?`<div class="photos${m.photos.length>1?' multi':''}">${m.photos.map(pid=>`<div class="photos-item"><img data-photo="${pid}" alt="${esc(t('photoAlt'))}"></div>`).join('')}</div>`:''}
     ${(m.audios||[]).length?`<div class="au-list" style="margin-top:12px">${m.audios.map(a=>auPill(a,false)).join('')}</div>`:''}
     <h2 class="detail-title">${esc(memTitle(m))}</h2>
@@ -3677,7 +3683,7 @@ async function deleteCard(id){S.cards=(S.cards||[]).filter(x=>x.id!==id);saveLoc
 /* ---------- Compartir cualquier cosa: recuerdo, día, conexión, estadística ---------- */
 let shareState=null, shareBlob=null;
 function openShare(kind,data){
-  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:'tipo',names:false};
+  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:(kind==='mem'&&memOf(data)&&(memOf(data).photos||[]).length)?'pola':'tipo',names:false};
   openDlg(`<div class="dlg-head"><h2>${esc(t('shareTitle'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="story-prev"><img id="share-img" alt="${esc(t('storyAlt'))}"></div>
   <p class="note" style="text-align:center;font-size:13.5px;margin:8px auto 0;max-width:34ch">${esc(t('shareNote'))}</p>
@@ -3689,9 +3695,37 @@ function shareControls(){
   const s=shareState;let h=`<div class="row" style="justify-content:center;margin-top:12px"><div class="seg" role="group"><button data-act="share-theme" data-v="dark" aria-pressed="${s.theme==='dark'}">${esc(t('themeDark'))}</button><button data-act="share-theme" data-v="light" aria-pressed="${s.theme==='light'}">${esc(t('themeLight'))}</button></div></div>`;
   if(s.kind==='dual')h+=`<label class="row" style="justify-content:center;font-size:15px;gap:8px;margin-top:8px"><input type="checkbox" data-share-opt="text"${s.text?' checked':''}> ${esc(t('inclText'))}</label>`;
   if(s.kind==='sky')h+=`<label class="row" style="justify-content:center;font-size:15px;gap:8px;margin-top:8px"><input type="checkbox" data-share-opt="names"${s.names?' checked':''}> ${esc(t('inclNames'))}</label>`;
-  if(s.kind==='mem'){const m=memOf(s.data);if(m&&t('tplSpecial')[m.type])h=`<div class="row" style="justify-content:center;margin-top:12px"><button class="chip" data-act="share-style" data-v="tipo" aria-pressed="${s.style==='tipo'}">${esc(t('tplSpecial')[m.type])}</button><button class="chip" data-act="share-style" data-v="clasico" aria-pressed="${s.style!=='tipo'}">${esc(t('tplClassic'))}</button></div>`+h;if(m){const box=(k,lbl)=>`<label class="row" style="justify-content:center;font-size:15px;gap:8px;margin-top:8px"><input type="checkbox" data-share-opt="${k}"${s[k]?' checked':''}> ${esc(lbl)}</label>`;
-    if((m.photos||[]).length&&!(s.style==='tipo'&&(m.type==='libro'||m.type==='pelicula')))h+=box('photo',t('inclPhoto'));if(m.quote)h+=box('quote',t('inclQuote'));if(m.text)h+=box('text',t('inclText'))}}
+  if(s.kind==='mem'){const m=memOf(s.data);const sp=m&&t('tplSpecial')[m.type],hp=m&&(m.photos||[]).length;
+    if(true){const cur=s.style==='pola'?'pola':s.style==='tipo'&&sp?'tipo':'clasico';const c=(v,l)=>`<button class="chip" data-act="share-style" data-v="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`;h=`<div class="row" style="justify-content:center;margin-top:12px">${c('pola',t('tplPola'))}${sp?c('tipo',sp):''}${c('clasico',t('tplClassic'))}</div>`+h}if(m){const box=(k,lbl)=>`<label class="row" style="justify-content:center;font-size:15px;gap:8px;margin-top:8px"><input type="checkbox" data-share-opt="${k}"${s[k]?' checked':''}> ${esc(lbl)}</label>`;
+    if((m.photos||[]).length&&s.style!=='pola'&&!(s.style==='tipo'&&(m.type==='libro'||m.type==='pelicula')))h+=box('photo',t('inclPhoto'));if(m.quote)h+=box('quote',t('inclQuote'));if(m.text)h+=box('text',t('inclText'))}}
   return h;
+}
+async function drawPolaroid(x,m,s,o){
+  const {W,H,serif,sans,BG,MU,brand,footer}=o;
+  let img=null;if((m.photos||[]).length)try{const u=await photoURL(m.photos[0]);if(u)img=await loadImg(u)}catch(e){}
+  const FR='#FBF9F4',INK='#26233D',SUB='#8A8598';
+  const CW=900,PAD=36,PW=CW-PAD*2,PH=Math.round(PW*1.18);
+  const tSize=66,mSize=30,qSize=40;
+  x.font=`${tSize}px ${serif}`;const tl=wrapLines(x,memTitle(m),PW,2);
+  const qt=(s.quote&&m.quote)?'«'+m.quote+'»':(s.text&&m.text)?m.text:'';
+  x.font=`italic ${qSize}px ${serif}`;const ql=qt?wrapLines(x,qt,PW,3):[];
+  const cs=(m.emotions||[]).map(emo).filter(Boolean);
+  const stripH=40+mSize+28+tl.length*tSize*1.08+(ql.length?18+ql.length*qSize*1.25:0)+(cs.length?70:0)+44;
+  const CH=PAD+PH+stripH;const cx=(W-CW)/2,cy=Math.max(220,(H-CH)/2+10);
+  brand();
+  x.save();x.translate(W/2,cy+CH/2);x.rotate(-0.018);x.translate(-W/2,-(cy+CH/2));
+  x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=50;x.shadowOffsetY=18;x.fillStyle=FR;x.fillRect(cx,cy,CW,CH);x.shadowColor='transparent';
+  const px=cx+PAD,py=cy+PAD;
+  if(img){const iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(PW/iw,PH/ih),sw=PW/sc,sh=PH/sc;x.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,px,py,PW,PH)}else{const cl=((m.emotions||[]).map(emo).filter(Boolean).map(e=>e.color));if(!cl.length)cl.push('#9A96AE');const g=x.createLinearGradient(px,py,px+PW*.35,py+PH);cl.forEach((c,i)=>g.addColorStop(cl.length>1?i/(cl.length-1):0,c));if(cl.length===1)g.addColorStop(1,cl[0]);x.fillStyle=g;x.fillRect(px,py,PW,PH);
+    const v=x.createRadialGradient(px+PW*.3,py+PH*.25,20,px+PW/2,py+PH/2,PH*.8);v.addColorStop(0,'rgba(255,255,255,.28)');v.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=v;x.fillRect(px,py,PW,PH)}
+  x.strokeStyle='rgba(0,0,0,.06)';x.lineWidth=2;x.strokeRect(px,py,PW,PH);
+  let y=py+PH+40+mSize;
+  x.fillStyle=SUB;x.font=`500 ${mSize}px ${sans}`;x.textAlign='left';x.fillText(typeOf(m.type).label+' · '+fmt(m.date),px,y);y+=28+tSize*.85;
+  x.fillStyle=INK;x.font=`${tSize}px ${serif}`;tl.forEach(l=>{x.fillText(l,px,y);y+=tSize*1.08});
+  if(ql.length){y+=18-tSize*.08+qSize*.2;x.fillStyle='#4A4560';x.font=`italic ${qSize}px ${serif}`;ql.forEach(l=>{x.fillText(l,px,y);y+=qSize*1.25})}
+  if(cs.length){y+=34;let X=px;x.font=`500 30px ${sans}`;cs.forEach(e=>{x.fillStyle=e.color;x.beginPath();x.arc(X+13,y-10,13,0,Math.PI*2);x.fill();x.fillStyle=INK;x.fillText(e.name,X+36,y);X+=x.measureText(e.name).width+80})}
+  x.restore();
+  footer();
 }
 async function drawShare(){
   const s=shareState;if(!s)return;
@@ -3704,7 +3738,9 @@ async function drawShare(){
   const footer=()=>{x.fillStyle=MU;x.font=`500 30px ${sans}`;x.textAlign='left';x.fillText(t('tagline'),90,1850);x.textAlign='right';x.fillText('memorandumapp.com',990,1850);x.textAlign='left'};
   const lines=(text,font,col,X,Y,maxW,lh,maxL)=>{x.font=font;x.fillStyle=col;const ls=wrapLines(x,text,maxW,maxL);ls.forEach((l,i)=>x.fillText(l,X,Y+i*lh));return Y+ls.length*lh};
   const chips=(ids,Y)=>{let X=90;x.font=`500 38px ${sans}`;ids.map(emo).filter(Boolean).forEach(e=>{const w=x.measureText(e.name).width+92;if(X+w>990){X=90;Y+=82}x.fillStyle=SF;rr(x,X,Y-48,w,68,34);x.fill();x.fillStyle=e.color;x.beginPath();x.arc(X+34,Y-14,14,0,Math.PI*2);x.fill();x.fillStyle=TX;x.fillText(e.name,X+60,Y);X+=w+14});return Y};
-  if(s.kind==='mem'&&s.style==='tipo'&&memOf(s.data)&&t('tplSpecial')[memOf(s.data).type]){
+  if(s.kind==='mem'&&s.style==='pola'&&memOf(s.data)){
+    await drawPolaroid(x,memOf(s.data),s,{W,H,serif,sans,dark,BG,TX,MU,brand,footer});
+  }else if(s.kind==='mem'&&s.style==='tipo'&&memOf(s.data)&&t('tplSpecial')[memOf(s.data).type]){
     await drawSpecialMem(x,memOf(s.data),s,{W,H,serif,sans,dark,BG,TX,MU,SF,footer,brand});
   }else if(s.kind==='mem'){
     const m=memOf(s.data);if(!m)return;const ty=typeOf(m.type);
