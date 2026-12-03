@@ -2855,7 +2855,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.1';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.2';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
@@ -3685,7 +3685,7 @@ let shareState=null, shareBlob=null;
 function shareStyleFor(kind,data){const m=kind==='mem'?memOf(data):null;if(!m)return 'tipo';const hp=(m.photos||[]).length,sp=t('tplSpecial')[m.type],pref=(S.settings||{}).shareStyle;
   if(pref==='pola'||pref==='clasico')return pref;if(pref==='tipo')return sp?'tipo':(hp?'pola':'clasico');return hp?'pola':'tipo'}
 function openShare(kind,data){
-  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:shareStyleFor(kind,data),names:false};
+  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):((S.settings||{}).shareTheme||(shareState?shareState.theme:'dark')),photo:true,quote:true,text:false,style:shareStyleFor(kind,data),names:false};
   openDlg(`<div class="dlg-head"><h2>${esc(t('shareTitle'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="story-prev"><img id="share-img" alt="${esc(t('storyAlt'))}"></div>
   <p class="note" style="text-align:center;font-size:13.5px;margin:8px auto 0;max-width:34ch">${esc(t('shareNote'))}</p>
@@ -5396,7 +5396,7 @@ document.addEventListener('click',e=>{
     case 'sky-show':{if(SKY_PLUS_LAYERS.includes(v)&&!isPlus()){goPlus('skylayer');break}const cur=skyShow();cur[v]=!cur[v];S.settings.skyShow=cur;saveLocal();document.querySelectorAll(`[data-act="sky-show"][data-v="${v}"]`).forEach(x=>x.setAttribute('aria-pressed',String(cur[v])));skyApply();break}
     case 'sky-fs':skyFsSet(!skyFs);break;
     case 'emo-swatch':{if(!isPlus()){goPlus('swatch');break}if(id==='__new'){simOpen=null;newEmoColor=v;openNewEmo();break}const it=S.emotions.find(x=>x.id===id);if(it){simOpen=null;it.color=v;saveLocal();savePalette();if(emoPanel===id){openEmo(id);break}const y=window.scrollY;render();window.scrollTo(0,y)}break}
-    case 'share-theme':if(shareState){shareState.theme=v;const el=$('#share-ctl');if(el)el.innerHTML=shareControls();drawShare()}break;
+    case 'share-theme':if(shareState){shareState.theme=v;if(shareState.kind!=='sky'){S.settings.shareTheme=v;saveLocal()}const el=$('#share-ctl');if(el)el.innerHTML=shareControls();drawShare()}break;
     case 'share-save':if(shareBlob){const nm=shareState?shareState.kind:'tarjeta';deliverFile('memorandum-'+nm+'-'+iso(new Date())+'.png',shareBlob,'image/png').then(r=>{if(r==='ok')toast(t('tImg'));else if(r==='fallback')toast(t('tHold'))})}break;
     case 'story-tpl':{const pl=STORY_TPLS.find(z=>z[0]===v);if(pl&&pl[1]&&!isPlus()){goPlus('storytpl');break}storyTpl=v;refreshStoryControls();drawStory();break}
     case 'story-theme':storyTheme=v;refreshStoryControls();drawStory();break;
