@@ -2855,7 +2855,7 @@ function swatchesHTML(e){
   return fams+(lock?`<p class="note sw-lock">${plusBadge()} ${esc(t('why').swatch[1])}</p>`:'')+`<div class="swatches${lock?' locked':''}" role="group" aria-label="${esc(lock?t('swatchPlus'):t('swatchHint'))}">${order.map(c=>`<button data-act="emo-swatch" data-id="${e.id}" data-v="${c}" class="${used.has(c)?'used':nearEmo(c,e.id)&&(e.color||'').toUpperCase()!==c?'near':''}" style="background:${c}" aria-pressed="${(e.color||'').toUpperCase()===c}" aria-label="${c}"></button>`).join('')}${more}${lock?`<button data-act="go-plus" style="width:auto;height:auto;border-radius:999px;padding:0;box-shadow:none;border:0;background:none;opacity:1">${plusBadge()}</button>`:''}</div>`;
 }
 
-const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.0';
+const FB_EMAIL='appmemorandum@gmail.com', APP_VER='1.37.1';
 let fbRate=null;
 const FB_FACES=['😕','😐','🙂','😊','😍'];
 function feedbackBody(){
@@ -3682,8 +3682,10 @@ async function deleteCard(id){S.cards=(S.cards||[]).filter(x=>x.id!==id);saveLoc
 
 /* ---------- Compartir cualquier cosa: recuerdo, día, conexión, estadística ---------- */
 let shareState=null, shareBlob=null;
+function shareStyleFor(kind,data){const m=kind==='mem'?memOf(data):null;if(!m)return 'tipo';const hp=(m.photos||[]).length,sp=t('tplSpecial')[m.type],pref=(S.settings||{}).shareStyle;
+  if(pref==='pola'||pref==='clasico')return pref;if(pref==='tipo')return sp?'tipo':(hp?'pola':'clasico');return hp?'pola':'tipo'}
 function openShare(kind,data){
-  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:(kind==='mem'&&memOf(data)&&(memOf(data).photos||[]).length)?'pola':'tipo',names:false};
+  shareState={kind,data,theme:kind==='sky'?(skyLast&&skyLast.v2?'dark':skyThemeNow()):(shareState?shareState.theme:'dark'),photo:true,quote:true,text:false,style:shareStyleFor(kind,data),names:false};
   openDlg(`<div class="dlg-head"><h2>${esc(t('shareTitle'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="story-prev"><img id="share-img" alt="${esc(t('storyAlt'))}"></div>
   <p class="note" style="text-align:center;font-size:13.5px;margin:8px auto 0;max-width:34ch">${esc(t('shareNote'))}</p>
@@ -5303,7 +5305,7 @@ document.addEventListener('click',e=>{
     case 'share-day':openShare('day',v);break;
     case 'share-conn':openShare('conn',{a:b.dataset.a,b:b.dataset.b,se:(b.dataset.se||'').split(',').filter(Boolean),st:[b.dataset.st]});break;
     case 'share-stat':if(!isPlus()){goPlus('sharestat');break}openShare('stat',{mode:b.dataset.m,id:v});break;
-    case 'share-style':if(shareState){shareState.style=v;const el=$('#share-ctl');if(el)el.innerHTML=shareControls();drawShare()}break;
+    case 'share-style':if(shareState){shareState.style=v;if(shareState.kind==='mem'){S.settings.shareStyle=v;saveLocal()}const el=$('#share-ctl');if(el)el.innerHTML=shareControls();drawShare()}break;
     case 'nz-close':S.settings.nudgeClosed=iso(new Date());saveLocal();render();break;
     case 'nz-week':rep={period:'semana',offset:0};go('informe');break;
     case 'td-show':S.settings.tudia=v==='on';S.settings.tdIntroSeen=true;savePalette();render();break;
