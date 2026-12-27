@@ -4103,7 +4103,7 @@ es:{hoyT:y=>`Tu ${y} ya está empaquetado`,hoyS:n=>n===1?'Un recuerdo te espera 
   capColor:'El color del papel',capSave:'Envolver y guardar',capDone:d=>`Paquete envuelto. Te espera el ${d}.`,capEmpty:'Escribe algo antes de envolverlo.',
   capWaiting:(n,d)=>n===1?`Tienes un paquete para tu yo del futuro. Se abre el ${d}.`:`Tienes ${n} paquetes para tu yo del futuro. El primero se abre el ${d}.`,
   capReady:y=>`Tienes un paquete de tu yo de ${y}`,capReadyS:'Ya puedes abrirlo.',capOpenT:y=>`De tu yo de ${y}`,capWrote:d=>`Lo envolviste el ${d}.`,
-  capKeep:'Guardarlo como recuerdo',capNote:'Se queda solo en tu móvil, como todo, y entra en tus copias de seguridad.',capMore:'Envolver otro'},
+  capKeep:'Guardarlo como recuerdo',capNote:'Se queda solo en tu móvil, como todo, y entra en tus copias de seguridad.',capMore:'Envolver otro',capShareA:d=>`Se abre el ${d}`,capShareB:'Lo que hay dentro, solo lo sé yo.',capShareBtn:'Compartir'},
 ca:{hoyT:y=>`El teu ${y} ja està empaquetat`,hoyS:n=>n===1?'Un record t’espera a dins.':`${n} records t’esperen a dins.`,open:'Obre’l',boxT:y=>`El teu ${y}, empaquetat`,boxS:'Toca el paquet per obrir-lo',wait:'Embolicant els teus records…',
   packed:'empaquetat',count:(n,d)=>`${n} ${n===1?'record':'records'} · ${d} ${d===1?'dia':'dies'}`,since:s=>`des del ${s}`,
   colorK:'El color del meu any',pct:p=>`${p} % dels meus records`,monthsK:'Els meus 12 mesos en color',monthsK2:'Els meus mesos en color',topMonth:m=>`El meu mes més intens: ${m}`,
@@ -4113,7 +4113,7 @@ ca:{hoyT:y=>`El teu ${y} ja està empaquetat`,hoyS:n=>n===1?'Un record t’esper
   capColor:'El color del paper',capSave:'Embolica i desa',capDone:d=>`Paquet embolicat. T’espera el ${d}.`,capEmpty:'Escriu alguna cosa abans d’embolicar-lo.',
   capWaiting:(n,d)=>n===1?`Tens un paquet per al teu jo del futur. S’obre el ${d}.`:`Tens ${n} paquets per al teu jo del futur. El primer s’obre el ${d}.`,
   capReady:y=>`Tens un paquet del teu jo del ${y}`,capReadyS:'Ja el pots obrir.',capOpenT:y=>`Del teu jo del ${y}`,capWrote:d=>`El vas embolicar el ${d}.`,
-  capKeep:'Desa’l com a record',capNote:'Es queda només al teu mòbil, com tot, i entra a les teves còpies de seguretat.',capMore:'Embolica’n un altre'},
+  capKeep:'Desa’l com a record',capNote:'Es queda només al teu mòbil, com tot, i entra a les teves còpies de seguretat.',capMore:'Embolica’n un altre',capShareA:d=>`S’obre el ${d}`,capShareB:'El que hi ha a dins, només ho sé jo.',capShareBtn:'Comparteix'},
 en:{hoyT:y=>`Your ${y} is all wrapped up`,hoyS:n=>n===1?'One memory is waiting inside.':`${n} memories are waiting inside.`,open:'Open it',boxT:y=>`Your ${y}, wrapped up`,boxS:'Tap the package to open it',wait:'Wrapping up your memories…',
   packed:'wrapped up',count:(n,d)=>`${n} ${n===1?'memory':'memories'} · ${d} ${d===1?'day':'days'}`,since:s=>`since ${s}`,
   colorK:'The colour of my year',pct:p=>`${p}% of my memories`,monthsK:'My 12 months in colour',monthsK2:'My months in colour',topMonth:m=>`My most intense month: ${m}`,
@@ -4123,7 +4123,7 @@ en:{hoyT:y=>`Your ${y} is all wrapped up`,hoyS:n=>n===1?'One memory is waiting i
   capColor:'Wrapping paper colour',capSave:'Wrap it and keep it',capDone:d=>`Package wrapped. It’ll be waiting for you on ${d}.`,capEmpty:'Write something before wrapping it.',
   capWaiting:(n,d)=>n===1?`You have a package for your future self. It opens on ${d}.`:`You have ${n} packages for your future self. The first one opens on ${d}.`,
   capReady:y=>`You have a package from your ${y} self`,capReadyS:'You can open it now.',capOpenT:y=>`From your ${y} self`,capWrote:d=>`You wrapped it on ${d}.`,
-  capKeep:'Save it as a memory',capNote:'It stays only on your phone, like everything else, and it’s included in your backups.',capMore:'Wrap another one'}};
+  capKeep:'Save it as a memory',capNote:'It stays only on your phone, like everything else, and it’s included in your backups.',capMore:'Wrap another one',capShareA:d=>`It opens on ${d}`,capShareB:'Only I know what’s inside.',capShareBtn:'Share'}};
 function yt(k,...a){const L=YR_T[lang()]||YR_T.es;const v=L[k]??YR_T.es[k];return typeof v==='function'?v(...a):v}
 function yrYear(d){const n=d||new Date(),mo=n.getMonth(),dd=n.getDate();if(mo===11&&dd>=26)return n.getFullYear();if(mo===0&&dd<=15)return n.getFullYear()-1;return null}
 function yearData(y){
@@ -4136,9 +4136,9 @@ function yearData(y){
   const dc={};ms.forEach(m=>(m.drawers||[]).forEach(d=>{if(drawerOf(d))dc[d]=(dc[d]||0)+1}));
   const td=Object.entries(dc).sort((a,b)=>b[1]-a[1])[0];
   return {y,ms,n:ms.length,days:new Set(ms.map(m=>m.date)).size,emos:(st.emos||[]).filter(x=>x.e),months,topMonth:tm,top1,
-    drawer:td?{d:drawerOf(td[0]),n:td[1],ms:ms.filter(m=>(m.drawers||[]).includes(td[0]))}:null,first:ms[0]||null};
+    cap:capsOf().filter(c=>c.openOn===(y+1)+'-12-31').slice(-1)[0]||null,drawer:td?{d:drawerOf(td[0]),n:td[1],ms:ms.filter(m=>(m.drawers||[]).includes(td[0]))}:null,first:ms[0]||null};
 }
-function yearSlides(D){const L=['portada','color'];if(D.months.filter(m=>m.n).length>=2)L.push('meses');if(D.drawer&&D.drawer.n>=2)L.push('cajon');if(D.first)L.push('primero');L.push('cierre');return L}
+function yearSlides(D){const L=['portada','color'];if(D.months.filter(m=>m.n).length>=2)L.push('meses');if(D.drawer&&D.drawer.n>=2)L.push('cajon');if(D.first)L.push('primero');L.push('cierre');if(D.cap)L.push('capsula');return L}
 function yrColors(D){const c=D.emos.slice(0,3).map(x=>x.e.color);while(c.length<3)c.push(c[0]||'#9A96AE');return c}
 async function yearFonts(){try{await Promise.all([document.fonts.load('120px '+FONT_FAM[curFont()]),document.fonts.load('italic 120px '+FONT_FAM[curFont()]),document.fonts.load('500 40px "Instrument Sans"'),document.fonts.load('700 40px "Instrument Sans"')])}catch(e){}}
 function yrLight(hex){try{const [r,g,b]=hexToRgb(hex);return (0.2126*r+0.7152*g+0.0722*b)/255>0.82}catch(e){return false}}
@@ -4202,6 +4202,12 @@ async function drawYear(kind,D){
     x.fillStyle=TX;x.font=`96px ${serif}`;x.textAlign='center';const ls=wrapLines(x,m.title||cut((m.text||'').replace(/\s+/g,' '),90)||memTitle(m),880,3);ls.forEach((l,i)=>x.fillText(l,W/2,1080+i*112));x.textAlign='left';
     const names=(m.emotions||[]).map(emo).filter(Boolean).slice(0,3);if(names.length){x.font=`500 42px ${sans}`;const parts=names.map(n=>({n,w:x.measureText(n.name).width+50}));const tot=parts.reduce((a,p)=>a+p.w,0)+(parts.length-1)*30;let px=(W-tot)/2;const py=1080+ls.length*112+70;
       parts.forEach(p=>{x.fillStyle=p.n.color;x.beginPath();x.arc(px+16,py-14,16,0,Math.PI*2);x.fill();x.fillStyle=TX;x.fillText(p.n.name,px+50,py);px+=p.w+30})}
+  }else if(kind==='capsula'){
+    const k=D.cap,ce=k&&emo(k.emo),col=ce?ce.color:'#D4A373';aura([{e:{color:col},share:.6}],.7);header();
+    x.fillStyle=TX;x.font=`104px ${serif}`;x.textAlign='center';wrapLines(x,yt('capT',y+1),900,2).forEach((l,i)=>x.fillText(l,W/2,360+i*118));x.textAlign='left';
+    yrBox(x,W/2,900,460,390,col,{});
+    ctext(yt('capShareA',fmtD(fromIso((y+1)+'-12-31'),{day:'numeric',month:'long',year:'numeric'})),1330,60,S2('italic'),TX);
+    ctext(yt('capShareB'),1420,42,SN(500),MU);
   }else{
     aura(emos);header();
     x.fillStyle=TX;x.font=`120px ${serif}`;x.fillText(yt('endA'),90,420);x.font=`italic 120px ${serif}`;x.fillText(yt('endB',y),90,550);
@@ -4214,6 +4220,7 @@ async function drawYear(kind,D){
 let yv=null;
 async function openYear(y){
   const D=yearData(y);if(!D.n){toast(t('filmEmpty'));return}
+  yrSession=true;if(!(S.settings.yrSeen||[]).includes(y)){S.settings.yrSeen=[...(S.settings.yrSeen||[]),y].slice(-5);saveLocal()}
   const me={y,D,kinds:yearSlides(D),i:0,blobs:[],urls:[],stage:'box',ready:false};yv=me;yearRender();
   await yearFonts();
   for(const k of me.kinds){if(yv!==me)return;try{const cv=await drawYear(k,D);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));me.blobs.push(b);me.urls.push(b?URL.createObjectURL(b):'')}catch(e){me.blobs.push(null);me.urls.push('')}}
@@ -4254,6 +4261,9 @@ function capReady(){const td=iso(new Date());return capsOf().filter(c=>!c.opened
 function capWaitingList(){const td=iso(new Date());return capsOf().filter(c=>!c.opened&&c.openOn>td).sort((a,b)=>a.openOn.localeCompare(b.openOn))}
 let capEmo=null,capView=null;
 function capPalette(){const y=yrYear()||new Date().getFullYear();const D=yearData(y);const L=D.emos.map(x=>x.e).filter(e=>S.emotions.find(z=>z.id===e.id));S.emotions.forEach(e=>{if(L.length<12&&!L.find(z=>z.id===e.id))L.push(e)});return L.slice(0,12)}
+let yrSession=false,capInvDone=false;
+function capAutoOpen(){const rd=capReady();if(!rd)return false;const seen=S.settings.capAuto||[];if(seen.includes(rd.id))return false;S.settings.capAuto=[...seen,rd.id].slice(-20);saveLocal();capOpen(rd.id);return true}
+function capAutoInvite(){if(capInvDone||yrSession)return;const y=yrYear();if(!y)return;if(!(S.settings.yrSeen||[]).includes(y))return;if((S.settings.capInv||[]).includes(y))return;if(capsOf().some(c=>c.openOn===(y+1)+'-12-31'))return;capInvDone=true;S.settings.capInv=[...(S.settings.capInv||[]),y].slice(-5);saveLocal();openCapsule()}
 function capTarget(){return (yrYear()||new Date().getFullYear())+1}
 function openCapsule(){
   const y=capTarget(),on=y+'-12-31';const d=fmtD(fromIso(on),{day:'numeric',month:'long',year:'numeric'});
@@ -4269,12 +4279,17 @@ function openCapsule(){
 function capSave(){
   const ta=$('#cap-tx');const tx=(ta&&ta.value||'').trim();if(!tx){toast(yt('capEmpty'));return}
   const y=capTarget(),on=y+'-12-31';if(!Array.isArray(S.capsules))S.capsules=[];
-  S.capsules.push({id:mkid('k'),text:cut(tx,3000),emo:capEmo,createdAt:Date.now(),openOn:on});saveLocal();
+  S.capsules.push({id:mkid('k'),text:cut(tx,3000),emo:capEmo,createdAt:Date.now(),openOn:on});saveLocal();capBlob=null;capRender().then(b=>{capBlob=b}).catch(()=>{});
   const e=emo(capEmo),c=e?e.color:'#D4A373';const d=fmtD(fromIso(on),{day:'numeric',month:'long',year:'numeric'});
   openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capT',y))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="yr-stage">${yrBoxHTML([c,c,c],'data-act="none" tabindex="-1"',yt('capT',y)).replace('class="yr-box"','class="yr-box is-wrap"')}<p class="yr-hint" style="color:var(--ink)">${esc(yt('capDone',d))}</p></div>
-  <div class="actions" style="justify-content:center"><button class="btn primary" data-act="close">${esc(t('close'))}</button><button class="btn quiet" data-act="cap-new">${esc(yt('capMore'))}</button></div>`);
+  <div class="actions" style="justify-content:center"><button class="btn primary" data-act="cap-share">${esc(yt('capShareBtn'))}</button><button class="btn" data-act="close">${esc(t('close'))}</button></div><div class="actions" style="justify-content:center;margin-top:0"><button class="btn quiet" data-act="cap-new">${esc(yt('capMore'))}</button></div>`);
   if(view==='hoy')render()}
+let capBlob=null;
+async function capRender(){const y=capTarget()-1;const D=yearData(y);D.cap=capsOf().filter(c=>c.openOn===(y+1)+'-12-31').slice(-1)[0];if(!D.cap)return null;await yearFonts();const cv=await drawYear('capsula',D);return await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92))}
+async function capShare(){const y=capTarget()-1;const b=capBlob||await capRender();if(!b){toast(t('tCardErr'));return}
+  const name=`memorandum-paquete-${y+1}.jpg`;if(!window.claude){try{const f=new File([b],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  const r=await deliverFile(name,b,'image/jpeg',{download:true});if(r==='ok')toast(t('tImg'));else if(r==='fallback')toast(t('tHold'))}
 function capOpen(id){const k=capsOf().find(c=>c.id===id);if(!k)return;capView=k;const e=emo(k.emo),c=e?e.color:'#D4A373';const y0=new Date(k.createdAt).getFullYear();
   openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capOpenT',y0))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
   <div class="yr-stage">${yrBoxHTML([c,c,c],'data-act="cap-unwrap"',yt('open'))}<p class="yr-hint">${esc(yt('boxS'))}</p></div>`)}
@@ -4302,8 +4317,10 @@ function recapCand(){
     const n=vis().filter(m=>m.date>=r.s&&m.date<=r.e&&!isSample(m)).length;if(n<3)continue;return {...c,key,r,n}}
   return null}
 function maybeRecap(){
-  if(recapDone||!recapOn()||!S.settings.onboarded||!S.memories.length||(dlg&&dlg.open)||skyFs||document.hidden)return;
-  const c=recapCand();if(!c)return;recapDone=true;openRecap(c)}
+  if(!S.settings.onboarded||(dlg&&dlg.open)||skyFs||document.hidden)return;
+  if(capAutoOpen())return;
+  if(recapDone||!recapOn()||!S.memories.length){capAutoInvite();return}
+  const c=recapCand();if(!c){capAutoInvite();return}recapDone=true;openRecap(c)}
 async function recapCard(c){
   const keep={rep:{...rep},tpl:storyTpl,sel:storySel};
   try{rep={period:c.period,offset:c.offset};storySel=null;storyTpl='aura';await drawStory();const cv=window._storyCanvas;if(!cv)return null;
@@ -5509,6 +5526,7 @@ document.addEventListener('click',e=>{
     case 'cap-new':openCapsule();break;
     case 'cap-emo':{capEmo=v;document.querySelectorAll('.cap-c').forEach(el=>{const on=el.dataset.v===v;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)});break}
     case 'cap-save':capSave();break;
+    case 'cap-share':capShare();break;
     case 'cap-open':capOpen(id);break;
     case 'cap-unwrap':capUnwrap();break;
     case 'cap-keep':capKeep();break;
