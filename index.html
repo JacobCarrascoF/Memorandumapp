@@ -3909,11 +3909,12 @@ async function openPhotoFilm(){
   if(!film)return;film.items=film.items.filter(it=>film.imgs.has(it.pid));if(!film.items.length){closeDlg();toast(t('galleryEmpty'));return}
   filmStart();
 }
+function filmPick(ms,n=36){if(ms.length<=n)return ms.slice();const out=[];for(let i=0;i<n;i++)out.push(ms[Math.round(i*(ms.length-1)/(n-1))]);return out}
 async function openFilm(sel,opts){
   const rc=opts&&opts.recap;if(!isPlus()&&!rc){goPlus('film');return}
   let ms,label,title;
-  if(sel){ms=sel.ms.slice(-36);label=sel.label;title=sel.title}
-  else{const r=range(rep.period,rep.offset);ms=[...vis().filter(m=>m.date>=r.s&&m.date<=r.e)].sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0)).slice(-36);label=r.label;title=filmPeriodTitle()}
+  if(sel){ms=filmPick(sel.ms);label=sel.label;title=sel.title}
+  else{const r=range(rep.period,rep.offset);ms=[...vis().filter(m=>m.date>=r.s&&m.date<=r.e)].sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));ms=filmPick(ms);label=r.label;title=filmPeriodTitle()}
   if(!ms.length){toast(t('filmEmpty'));return}
   film={ms,label,title,slugSrc:sel?title+' '+label:label,theme:'dark',photo:true,text:false,t0:0,playing:true,raf:0,imgs:new Map(),rec:null,blob:null,recap:rc||null,ended:false};
   openDlg(`<div class="dlg-head"><h2>${rc?(rc.replay?esc(t('filmTitle')):'✦ '+esc(t('recapKicker'))):esc(t('filmTitle'))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
