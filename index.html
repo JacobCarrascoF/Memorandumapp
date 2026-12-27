@@ -717,6 +717,41 @@ body.sky-fs nav.tabs,body.sky-fs header.top{visibility:hidden}
 .lp-inst{background:#F9F8FC;border:1px solid #D9D5E4;border-radius:24px;padding:22px}.lp-tabs{display:inline-flex;gap:4px;background:#EEEBF3;border-radius:999px;padding:4px;margin-bottom:16px}.lp-tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;font:500 14px var(--sans);color:#26233D;cursor:pointer}.lp-tabs button[aria-pressed=true]{background:#26233D;color:#fff}
 .lp-ist{display:grid;gap:12px}.lp-ist div{display:flex;gap:12px;align-items:center}.lp-ist p{margin:0}.lp-ist .k{flex:none;width:34px;height:34px;border-radius:50%;background:#EEEBF3;display:grid;place-items:center;font-family:var(--serif);font-size:18px}.lp-ist .ic{display:inline-block;border:1px solid #D9D5E4;border-radius:6px;padding:0 6px;font-size:13px;background:#fff;white-space:nowrap}
 .lp-final{text-align:center;padding:56px 22px 36px}.lp-foot{text-align:center;color:#6C6884;font-size:13px;padding:20px 22px 40px}.lp-foot a{color:inherit}
+.yr-hoy{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 8px 12px 12px;margin:0 0 16px}
+.yr-hoy-t{flex:1;min-width:0;font-size:14.5px;line-height:1.35}.yr-hoy-t b{display:block;font-weight:600}.yr-hoy-t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.yr-capline{margin:-8px 4px 16px;color:var(--muted);font-size:13px;line-height:1.4}
+.yr-mini{flex:none;width:46px;height:46px;border:0;border-radius:10px;cursor:pointer;padding:0;position:relative;background:repeating-linear-gradient(135deg,var(--c1) 0 9px,var(--c2) 9px 18px,var(--c3) 18px 27px);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.yr-mini::before,.yr-mini::after{content:"";position:absolute;background:rgba(255,255,255,.8)}.yr-mini::before{left:50%;top:0;bottom:0;width:7px;margin-left:-3.5px}.yr-mini::after{top:42%;left:0;right:0;height:7px}
+.yr-stage{display:flex;flex-direction:column;align-items:center;padding:34px 0 10px}
+.yr-hint{color:var(--muted);font-size:15px;margin:26px 0 0;text-align:center}
+.yr-box{position:relative;width:210px;height:200px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.yr-body,.yr-lid{position:absolute;left:0;right:0;border-radius:12px;background:repeating-linear-gradient(135deg,var(--c1) 0 22px,var(--c2) 22px 44px,var(--c3) 44px 66px);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.yr-body{top:56px;bottom:0;left:10px;right:10px}
+.yr-lid{top:20px;height:50px;z-index:2;transform-origin:20% 100%}
+.yr-body::before,.yr-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:rgba(255,255,255,.82)}
+.yr-body::after{content:"";position:absolute;left:0;right:0;top:42%;height:22px;background:rgba(255,255,255,.82)}
+.yr-bow{position:absolute;left:50%;top:-30px;width:0;height:0}.yr-bow::before,.yr-bow::after{content:"";position:absolute;top:0;width:46px;height:30px;border:9px solid rgba(255,255,255,.9);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-sizing:border-box}
+.yr-bow::before{right:2px;transform:rotate(-18deg)}.yr-bow::after{left:2px;transform:rotate(18deg)}
+.yr-burst{position:absolute;left:50%;top:60px;width:0;height:0;pointer-events:none}.yr-burst i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--c);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .yr-box:not(.is-open):not(.is-wrap){animation:yrWobble 2.6s ease-in-out infinite}
+  .yr-box.is-open .yr-lid{animation:yrLid .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .yr-box.is-open .yr-body{animation:yrBody .9s ease forwards}
+  .yr-box.is-open .yr-burst i{animation:yrBurst 1s ease-out forwards;animation-delay:.18s}
+  .yr-box.is-wrap{animation:yrWrap .7s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes yrWobble{0%,84%,100%{transform:none}88%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}96%{transform:rotate(-2deg)}}
+@keyframes yrLid{to{transform:translate(30px,-120px) rotate(-28deg);opacity:0}}
+@keyframes yrBody{60%{transform:scale(1.04)}to{transform:scale(.96);opacity:.0}}
+@keyframes yrBurst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.6)}100%{opacity:0;transform:rotate(var(--a)) translateY(-190px) scale(1)}}
+@keyframes yrWrap{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.yr-view{position:relative;display:flex;justify-content:center;margin:10px 0 8px}
+.yr-view img{width:min(330px,74vw);aspect-ratio:9/16;border-radius:14px;box-shadow:var(--shadow);background:#1C1A28;cursor:pointer;user-select:none;-webkit-user-select:none}
+.yr-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.yr-nav.p{left:max(0px,calc(50% - min(165px,37vw) - 50px))}.yr-nav.n{right:max(0px,calc(50% - min(165px,37vw) - 50px))}
+.yr-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}.yr-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.yr-dots i.on{background:var(--ink)}
+.cap-colors{display:flex;flex-wrap:wrap;gap:10px}.cap-c{width:34px;height:34px;border-radius:50%;border:3px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px var(--line)}.cap-c.on{border-color:var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.cap-paper{margin:12px 0 8px;padding:22px 20px 24px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--c)}
+.cap-paper small{display:block;color:var(--muted);font-size:13px;margin-bottom:10px}.cap-paper p{margin:0;font-size:17px;line-height:1.55;white-space:pre-wrap}
 @media(min-width:860px){.lp-hero{grid-template-columns:1.15fr .85fr}.lp-steps{grid-template-columns:repeat(3,1fr)}.lp-plans{grid-template-columns:1fr 1fr}.lp-pl{grid-template-columns:1fr 1fr}.lp-priv{padding:46px}}
 .dr-dup{border-radius:14px;background:var(--surface);border:1px dashed var(--line);padding:12px 14px;margin:0 0 12px;font-size:14px}.dr-dup b{font-weight:600}
 .ph-lost{border-radius:16px;background:#FBEBDD;color:#5A2E12;border:1px solid #F0CFAE;padding:14px 16px;margin:14px 0 4px;font-size:14.5px}.ph-lost b{font-weight:600;font-size:15.5px}.ph-lost p{margin:4px 0 0;line-height:1.4}
@@ -2376,7 +2411,7 @@ function vHoy(){
   const nm=(S.profile.name||'').trim();
   let h=`<div class="arch-head hoy-head"><h1 class="greet">${t('hello',new Date().getHours())}${nm?', '+esc(nm):''}.</h1>${vis().length&&showDyBtn()?`<button class="dy-cta" data-act="dy-open" data-v="all" aria-label="${esc(t('diaryOpen'))}"><i class="nb" aria-hidden="true"></i><span>${esc(t('diaryTitle'))}</span></button>`:''}</div>
   <p class="today-date">${esc(cap(fmt(today,{weekday:'long',day:'numeric',month:'long'})))}${streakHTML()}</p>
-  ${photoLostHTML()}${S.memories.length?nudgeHTML():''}${discHTML()}
+  ${photoLostHTML()}${S.memories.length?yearHTML():''}${S.memories.length?nudgeHTML():''}${discHTML()}
   <div class="strip${grow?' grow':''}" aria-label="${esc(t('stripCap'))}">${stripHTML()}</div>
   <div class="strip-cap"><span>${t('stripCap')}</span><span>${t('today')}</span></div>${rumboHTML(grow)}
   ${tdCardHTML()}
@@ -4056,6 +4091,195 @@ function skyFilmFrame(f,x,ts,tl,h){
   if(ts>oS){const a=ease((ts-oS-.3)/0.9);x.globalAlpha=a;x.fillStyle=TX;x.font=`88px ${serif}`;x.textAlign='center';wrapLines(x,t('skyFilmEnd'),940,3).forEach((l,i,arr)=>x.fillText(l,W/2,H/2-((arr.length-1)*96)/2+i*96+30));x.textAlign='left';x.globalAlpha=1}
   h.foot();h.drawProg();
 }
+/* ---------- Tu año, empaquetado: paquete que se abre, historias para compartir y paquete para el futuro ---------- */
+const YR_T={
+es:{hoyT:y=>`Tu ${y} ya está empaquetado`,hoyS:n=>n===1?'Un recuerdo te espera dentro.':`${n} recuerdos te esperan dentro.`,open:'Ábrelo',boxT:y=>`Tu ${y}, empaquetado`,boxS:'Toca el paquete para abrirlo',wait:'Envolviendo tus recuerdos…',
+  packed:'empaquetado',count:(n,d)=>`${n} ${n===1?'recuerdo':'recuerdos'} · ${d} ${d===1?'día':'días'}`,since:s=>`desde el ${s}`,
+  colorK:'El color de mi año',pct:p=>`${p} % de mis recuerdos`,monthsK:'Mis 12 meses en color',topMonth:m=>`Mi mes más intenso: ${m}`,
+  drawerK:'Donde más guardé',nMem:n=>n===1?'1 recuerdo':n+' recuerdos',firstK:'Mi primer recuerdo del año',endA:'Así se sintió',endB:y=>`mi ${y}`,
+  share:'Compartir esta',prev:'Anterior',next:'Siguiente',film:'Ver la película de mi año',capBtn:y=>`Un paquete para mi yo de ${y}`,
+  capT:y=>`Un paquete para mi yo de ${y}`,capLead:d=>`Escribe lo que quieras decirte dentro de un año. Lo envuelvo y no se podrá abrir hasta el ${d}.`,capPh:'Querido yo del año que viene…',
+  capColor:'El color del papel',capSave:'Envolver y guardar',capDone:d=>`Paquete envuelto. Te espera el ${d}.`,capEmpty:'Escribe algo antes de envolverlo.',
+  capWaiting:(n,d)=>n===1?`Tienes un paquete para tu yo del futuro. Se abre el ${d}.`:`Tienes ${n} paquetes para tu yo del futuro. El primero se abre el ${d}.`,
+  capReady:y=>`Tienes un paquete de tu yo de ${y}`,capReadyS:'Ya puedes abrirlo.',capOpenT:y=>`De tu yo de ${y}`,capWrote:d=>`Lo envolviste el ${d}.`,
+  capKeep:'Guardarlo como recuerdo',capNote:'Se queda solo en tu móvil, como todo, y entra en tus copias de seguridad.',capMore:'Envolver otro'},
+ca:{hoyT:y=>`El teu ${y} ja està empaquetat`,hoyS:n=>n===1?'Un record t’espera a dins.':`${n} records t’esperen a dins.`,open:'Obre’l',boxT:y=>`El teu ${y}, empaquetat`,boxS:'Toca el paquet per obrir-lo',wait:'Embolicant els teus records…',
+  packed:'empaquetat',count:(n,d)=>`${n} ${n===1?'record':'records'} · ${d} ${d===1?'dia':'dies'}`,since:s=>`des del ${s}`,
+  colorK:'El color del meu any',pct:p=>`${p} % dels meus records`,monthsK:'Els meus 12 mesos en color',topMonth:m=>`El meu mes més intens: ${m}`,
+  drawerK:'On més he guardat',nMem:n=>n===1?'1 record':n+' records',firstK:'El meu primer record de l’any',endA:'Així es va sentir',endB:y=>`el meu ${y}`,
+  share:'Comparteix aquesta',prev:'Anterior',next:'Següent',film:'Mira la pel·lícula del meu any',capBtn:y=>`Un paquet per al meu jo del ${y}`,
+  capT:y=>`Un paquet per al meu jo del ${y}`,capLead:d=>`Escriu el que et vulguis dir d’aquí a un any. L’embolico i no es podrà obrir fins al ${d}.`,capPh:'Estimat jo de l’any que ve…',
+  capColor:'El color del paper',capSave:'Embolica i desa',capDone:d=>`Paquet embolicat. T’espera el ${d}.`,capEmpty:'Escriu alguna cosa abans d’embolicar-lo.',
+  capWaiting:(n,d)=>n===1?`Tens un paquet per al teu jo del futur. S’obre el ${d}.`:`Tens ${n} paquets per al teu jo del futur. El primer s’obre el ${d}.`,
+  capReady:y=>`Tens un paquet del teu jo del ${y}`,capReadyS:'Ja el pots obrir.',capOpenT:y=>`Del teu jo del ${y}`,capWrote:d=>`El vas embolicar el ${d}.`,
+  capKeep:'Desa’l com a record',capNote:'Es queda només al teu mòbil, com tot, i entra a les teves còpies de seguretat.',capMore:'Embolica’n un altre'},
+en:{hoyT:y=>`Your ${y} is all wrapped up`,hoyS:n=>n===1?'One memory is waiting inside.':`${n} memories are waiting inside.`,open:'Open it',boxT:y=>`Your ${y}, wrapped up`,boxS:'Tap the package to open it',wait:'Wrapping up your memories…',
+  packed:'wrapped up',count:(n,d)=>`${n} ${n===1?'memory':'memories'} · ${d} ${d===1?'day':'days'}`,since:s=>`since ${s}`,
+  colorK:'The colour of my year',pct:p=>`${p}% of my memories`,monthsK:'My 12 months in colour',topMonth:m=>`My most intense month: ${m}`,
+  drawerK:'Where I saved the most',nMem:n=>n===1?'1 memory':n+' memories',firstK:'My first memory of the year',endA:'This is how',endB:y=>`my ${y} felt`,
+  share:'Share this one',prev:'Previous',next:'Next',film:'Watch the film of my year',capBtn:y=>`A package for my ${y} self`,
+  capT:y=>`A package for my ${y} self`,capLead:d=>`Write whatever you want to tell yourself a year from now. I’ll wrap it up and it can’t be opened until ${d}.`,capPh:'Dear me, a year from now…',
+  capColor:'Wrapping paper colour',capSave:'Wrap it and keep it',capDone:d=>`Package wrapped. It’ll be waiting for you on ${d}.`,capEmpty:'Write something before wrapping it.',
+  capWaiting:(n,d)=>n===1?`You have a package for your future self. It opens on ${d}.`:`You have ${n} packages for your future self. The first one opens on ${d}.`,
+  capReady:y=>`You have a package from your ${y} self`,capReadyS:'You can open it now.',capOpenT:y=>`From your ${y} self`,capWrote:d=>`You wrapped it on ${d}.`,
+  capKeep:'Save it as a memory',capNote:'It stays only on your phone, like everything else, and it’s included in your backups.',capMore:'Wrap another one'}};
+function yt(k,...a){const L=YR_T[lang()]||YR_T.es;const v=L[k]??YR_T.es[k];return typeof v==='function'?v(...a):v}
+function yrYear(d){const n=d||new Date(),mo=n.getMonth(),dd=n.getDate();if(mo===11&&dd>=26)return n.getFullYear();if(mo===0&&dd<=15)return n.getFullYear()-1;return null}
+function yearData(y){
+  const s=y+'-01-01',e=y+'-12-31';
+  const ms=vis().filter(m=>m.date>=s&&m.date<=e&&!isSample(m)).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
+  const st=statsOf(ms);
+  const top1=m=>{const id=(m.emotions||[]).find(x=>emo(x));return id?emo(id):null};
+  const months=[...Array(12)].map((_,i)=>{const mm=ms.filter(m=>+m.date.slice(5,7)===i+1);const c={};mm.forEach(m=>{const id=(m.emotions||[]).find(x=>emo(x));if(id)c[id]=(c[id]||0)+1});const tp=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return {n:mm.length,e:tp?emo(tp[0]):null}});
+  let tm=-1;months.forEach((m,i)=>{if(m.n&&(tm<0||m.n>months[tm].n))tm=i});
+  const dc={};ms.forEach(m=>(m.drawers||[]).forEach(d=>{if(drawerOf(d))dc[d]=(dc[d]||0)+1}));
+  const td=Object.entries(dc).sort((a,b)=>b[1]-a[1])[0];
+  return {y,ms,n:ms.length,days:new Set(ms.map(m=>m.date)).size,emos:(st.emos||[]).filter(x=>x.e),months,topMonth:tm,top1,
+    drawer:td?{d:drawerOf(td[0]),n:td[1],ms:ms.filter(m=>(m.drawers||[]).includes(td[0]))}:null,first:ms[0]||null};
+}
+function yearSlides(D){const L=['portada','color'];if(D.months.filter(m=>m.n).length>=2)L.push('meses');if(D.drawer&&D.drawer.n>=2)L.push('cajon');if(D.first)L.push('primero');L.push('cierre');return L}
+function yrColors(D){const c=D.emos.slice(0,3).map(x=>x.e.color);while(c.length<3)c.push(c[0]||'#9A96AE');return c}
+async function yearFonts(){try{await Promise.all([document.fonts.load('120px '+FONT_FAM[curFont()]),document.fonts.load('italic 120px '+FONT_FAM[curFont()]),document.fonts.load('500 40px "Instrument Sans"'),document.fonts.load('700 40px "Instrument Sans"')])}catch(e){}}
+function yrBox(x,cx,cy,w,h,col,o={}){
+  const r=Math.min(w,h)*.08;const lidH=h*.22;
+  x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=w*.12;x.shadowOffsetY=w*.05;
+  x.fillStyle=col;x.beginPath();x.roundRect(cx-w/2,cy-h/2+lidH*.6,w,h-lidH*.6,r);x.fill();x.restore();
+  x.fillStyle=col;x.beginPath();x.roundRect(cx-w/2-w*.04,cy-h/2,w*1.08,lidH,r);x.fill();
+  x.fillStyle='rgba(0,0,0,.10)';x.fillRect(cx-w/2,cy-h/2+lidH,w,h*.035);
+  const rib=o.rib||'rgba(255,255,255,.72)',rw=Math.max(8,w*.12);
+  x.fillStyle=rib;x.fillRect(cx-rw/2,cy-h/2,rw,h);x.fillRect(cx-w/2,cy+lidH*.4-rw/2,w,rw);
+  if(o.bow!==false){const bw=w*.2;x.beginPath();x.ellipse(cx-bw*.55,cy-h/2-bw*.18,bw*.6,bw*.32,-.45,0,Math.PI*2);x.ellipse(cx+bw*.55,cy-h/2-bw*.18,bw*.6,bw*.32,.45,0,Math.PI*2);x.fill();x.beginPath();x.arc(cx,cy-h/2,bw*.2,0,Math.PI*2);x.fill()}
+}
+async function drawYear(kind,D){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const serif=serifFam(),sans='"Instrument Sans", system-ui, sans-serif';
+  const BG='#1C1A28',TX='#EFECF7',MU='#A9A4C0',EMPTY='#2C2A3A';const y=D.y;
+  const emos=D.emos.length?D.emos:[{e:{name:'',color:'#9A96AE',id:'_'},share:1}];
+  const fit=(txt,size,maxW,font)=>{x.font=font(size);let tw=x.measureText(txt).width;if(tw>maxW)x.font=font(Math.floor(size*maxW/tw))};
+  const ctext=(txt,yy,size,font,col,maxW=920)=>{x.fillStyle=col;x.textAlign='center';fit(txt,size,maxW,font);x.fillText(txt,W/2,yy);x.textAlign='left'};
+  const header=()=>{x.fillStyle=MU;x.font=`48px ${serif}`;x.textAlign='left';x.fillText(t('brand'),90,150)};
+  const footer=()=>{x.fillStyle=MU;x.font=`500 30px ${sans}`;x.textAlign='left';x.fillText(t('tagline'),90,1850);x.textAlign='right';x.fillText('memorandumapp.com',990,1850);x.textAlign='left'};
+  const aura=(list,alpha=1)=>{const spots=[[300,820],[790,640],[560,1150],[230,1380],[860,1330]];list.slice(0,5).forEach((e,i)=>{const [cx,cy]=spots[i];const rad=360+e.share*620;const g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,rgba(e.e.color,.95*alpha));g.addColorStop(.55,rgba(e.e.color,.45*alpha));g.addColorStop(1,rgba(e.e.color,0));x.fillStyle=g;x.fillRect(0,0,W,H)});
+    const veil=x.createLinearGradient(0,0,0,H);veil.addColorStop(0,rgba(BG,.85));veil.addColorStop(.28,rgba(BG,0));veil.addColorStop(.7,rgba(BG,0));veil.addColorStop(1,rgba(BG,.9));x.fillStyle=veil;x.fillRect(0,0,W,H)};
+  const S2=f=>s=>`${f} ${s}px ${serif}`;const SN=w=>s=>`${w} ${s}px ${sans}`;
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
+  if(kind==='portada'){
+    aura(emos);header();
+    const cs=yrColors(D);yrBox(x,W/2,560,300,250,cs[0],{});
+    ctext(String(y),1000,330,S2(''),TX);ctext(yt('packed'),1150,130,S2('italic'),TX);
+    ctext(yt('count',D.n,D.days),1290,46,SN(500),TX);
+    if(D.first&&D.first.date>y+'-01-31')ctext(yt('since',fmtD(fromIso(D.first.date),{day:'numeric',month:'long'})),1360,40,SN(500),MU);
+  }else if(kind==='color'){
+    const e=emos[0];aura([{e:e.e,share:.4}],.35);
+    ctext(yt('colorK'),250,76,S2(''),TX);
+    const x0=150,y0=340,w=780,h=1180;x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle='#FBF9F4';x.beginPath();x.roundRect(x0,y0,w,h,26);x.fill();x.restore();
+    const g=x.createLinearGradient(0,y0,0,y0+860);g.addColorStop(0,e.e.color);g.addColorStop(1,rgba(e.e.color,.86));x.fillStyle=g;x.beginPath();x.roundRect(x0+36,y0+36,w-72,860,14);x.fill();
+    x.fillStyle='#26233D';x.font=`700 28px ${sans}`;try{x.letterSpacing='6px'}catch(_){}x.fillText(t('brand').toUpperCase(),x0+48,y0+36+860+78);try{x.letterSpacing='0px'}catch(_){}
+    fit(e.e.name||'—',88,w-96,S2(''));x.fillText(e.e.name||'—',x0+48,y0+36+860+170);
+    x.fillStyle='#6C6884';x.font=`500 32px ${sans}`;x.fillText(y+' · '+String(e.e.color||'').toUpperCase(),x0+48,y0+36+860+225);
+    if(e.e.name)ctext(yt('pct',Math.round(e.share*100)),1660,58,S2('italic'),TX);
+  }else if(kind==='meses'){
+    aura(emos,.35);header();
+    x.fillStyle=TX;x.textAlign='left';x.font=`96px ${serif}`;wrapLines(x,yt('monthsK'),900,2).forEach((l,i)=>x.fillText(l,90,330+i*108));
+    const mx=Math.max(1,...D.months.map(m=>m.n)),base=1480,maxH=820,slot=900/12,bw=56;
+    D.months.forEach((m,i)=>{const bx=90+i*slot+(slot-bw)/2;const hh=m.n?56+(m.n/mx)*(maxH-56):56;x.fillStyle=m.n?(m.e?m.e.color:'#9A96AE'):EMPTY;x.beginPath();x.roundRect(bx,base-hh,bw,hh,28);x.fill();
+      if(i===D.topMonth){x.fillStyle=TX;x.font=`600 34px ${sans}`;x.textAlign='center';x.fillText(String(m.n),bx+bw/2,base-hh-22);x.textAlign='left'}
+      x.fillStyle=i===D.topMonth?TX:MU;x.font=`500 34px ${sans}`;x.textAlign='center';x.fillText(fmtD(new Date(y,i,1),{month:'narrow'}).toUpperCase(),bx+bw/2,base+56);x.textAlign='left'});
+    if(D.topMonth>=0){x.fillStyle=TX;x.font=`italic 62px ${serif}`;x.textAlign='center';wrapLines(x,yt('topMonth',fmtD(new Date(y,D.topMonth,1),{month:'long'})),920,2).forEach((l,i)=>x.fillText(l,W/2,1680+i*72));x.textAlign='left'}
+  }else if(kind==='cajon'){
+    const dr=D.drawer;aura(emos,.3);header();
+    ctext(yt('drawerK'),360,76,S2(''),TX);ctext(dr.d.name,540,150,S2('italic'),TX);ctext(yt('nMem',dr.n),630,46,SN(500),MU);
+    const list=dr.ms.slice(0,25),cols=5,sz=140,gap=36,rows=Math.ceil(list.length/cols);const y0=760+Math.max(0,(5-rows))*((sz+gap)/2);
+    list.forEach((m,i)=>{const r=Math.floor(i/cols),cI=i%cols,inRow=Math.min(cols,list.length-r*cols);const rowW=inRow*sz+(inRow-1)*gap;const bx=(W-rowW)/2+cI*(sz+gap)+sz/2;const by=y0+r*(sz+gap)+sz/2;const e=D.top1(m);yrBox(x,bx,by,sz,sz*.86,e?e.color:'#9A96AE',{bow:false})});
+  }else if(kind==='primero'){
+    const m=D.first,e=D.top1(m);aura([{e:e||{color:'#9A96AE'},share:.5}],.6);header();
+    ctext(yt('firstK'),340,72,S2(''),TX);ctext(cap(fmtD(fromIso(m.date),{day:'numeric',month:'long'})),420,40,SN(500),MU);
+    yrBox(x,W/2,720,340,290,e?e.color:'#9A96AE',{});
+    x.fillStyle=TX;x.font=`96px ${serif}`;x.textAlign='center';const ls=wrapLines(x,m.title||cut((m.text||'').replace(/\s+/g,' '),90)||memTitle(m),880,3);ls.forEach((l,i)=>x.fillText(l,W/2,1080+i*112));x.textAlign='left';
+    const names=(m.emotions||[]).map(emo).filter(Boolean).slice(0,3);if(names.length){x.font=`500 42px ${sans}`;const parts=names.map(n=>({n,w:x.measureText(n.name).width+50}));const tot=parts.reduce((a,p)=>a+p.w,0)+(parts.length-1)*30;let px=(W-tot)/2;const py=1080+ls.length*112+70;
+      parts.forEach(p=>{x.fillStyle=p.n.color;x.beginPath();x.arc(px+16,py-14,16,0,Math.PI*2);x.fill();x.fillStyle=TX;x.fillText(p.n.name,px+50,py);px+=p.w+30})}
+  }else{
+    aura(emos);header();
+    x.fillStyle=TX;x.font=`120px ${serif}`;x.fillText(yt('endA'),90,420);x.font=`italic 120px ${serif}`;x.fillText(yt('endB',y),90,550);
+    {const top=emos.slice(0,3).filter(e=>e.e.name);const sz=top.map((e,i)=>[300,230,180][i]);const gap=50,tot=sz.reduce((a,b)=>a+b,0)+gap*(top.length-1);let bx=(W-tot)/2;top.forEach((e,i)=>{yrBox(x,bx+sz[i]/2,1060-(sz[i]*.86)/2+130,sz[i],sz[i]*.86,e.e.color,{});bx+=sz[i]+gap})}
+    let yy=1420;x.font=`500 42px ${sans}`;emos.slice(0,3).forEach(e=>{if(!e.e.name)return;x.fillStyle=e.e.color;x.beginPath();x.arc(108,yy-14,16,0,Math.PI*2);x.fill();x.fillStyle=TX;x.textAlign='left';x.fillText(e.e.name,145,yy);x.textAlign='right';x.fillStyle=MU;x.fillText(Math.round(e.share*100)+'%',990,yy);x.textAlign='left';yy+=70});
+    ctext(yt('count',D.n,D.days),1680,40,SN(500),MU);
+  }
+  footer();return c;
+}
+let yv=null;
+async function openYear(y){
+  const D=yearData(y);if(!D.n){toast(t('filmEmpty'));return}
+  const me={y,D,kinds:yearSlides(D),i:0,blobs:[],urls:[],stage:'box',ready:false};yv=me;yearRender();
+  await yearFonts();
+  for(const k of me.kinds){if(yv!==me)return;try{const cv=await drawYear(k,D);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));me.blobs.push(b);me.urls.push(b?URL.createObjectURL(b):'')}catch(e){me.blobs.push(null);me.urls.push('')}}
+  me.ready=true;if(yv===me&&me.stage==='wait'&&dlg.open&&document.querySelector('.yr-box')){me.stage='slides';yearRender()}
+}
+function yrBoxHTML(cs,act,lbl){return `<button class="yr-box" ${act} style="--c1:${cs[0]};--c2:${cs[1]};--c3:${cs[2]}" aria-label="${esc(lbl)}"><span class="yr-lid"><span class="yr-bow"></span></span><span class="yr-body"></span><span class="yr-burst" aria-hidden="true">${cs.concat(cs,cs).map((c,i)=>`<i style="--c:${c};--a:${i*40}deg"></i>`).join('')}</span></button>`}
+function yearRender(){
+  const v=yv;if(!v)return;const head=`<div class="dlg-head"><h2>✦ ${esc(yt('boxT',v.y))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>`;
+  if(v.stage!=='slides'){openDlg(head+`<div class="yr-stage">${yrBoxHTML(yrColors(v.D),'data-act="yr-open"',yt('open'))}<p class="yr-hint">${esc(v.stage==='wait'?yt('wait'):yt('boxS'))}</p></div>`);return}
+  const n=v.kinds.length,last=v.i===n-1;
+  openDlg(head+`<div class="yr-view"><img id="yr-img" src="${v.urls[v.i]||''}" alt="${esc(yt('boxT',v.y))} · ${v.i+1}/${n}">${v.i>0?`<button class="yr-nav p" data-act="yr-prev" aria-label="${esc(yt('prev'))}">‹</button>`:''}${!last?`<button class="yr-nav n" data-act="yr-next" aria-label="${esc(yt('next'))}">›</button>`:''}</div>
+  <div class="yr-dots" aria-hidden="true">${v.kinds.map((_,i)=>`<i class="${i===v.i?'on':''}"></i>`).join('')}</div>
+  <div class="actions" style="justify-content:center"><button class="btn${last?'':' primary'}" data-act="yr-share">${esc(yt('share'))}</button>${last?'':`<button class="btn quiet" data-act="yr-next">${esc(yt('next'))} →</button>`}</div>
+  ${last?`<div class="actions" style="justify-content:center;flex-wrap:wrap;margin-top:6px"><button class="btn primary" data-act="yr-film">▶ ${esc(yt('film'))}</button><button class="btn" data-act="cap-new">📦 ${esc(yt('capBtn',v.y+1))}</button></div>`:''}`);
+  const im=$('#yr-img');if(im){let sx=null;im.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});im.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)yearStep(dx<0?1:-1)});
+    im.addEventListener('click',e=>{const r=im.getBoundingClientRect();yearStep(e.clientX-r.left>r.width/2?1:-1)})}
+}
+function yearStep(d){const v=yv;if(!v||v.stage!=='slides')return;const i=Math.max(0,Math.min(v.kinds.length-1,v.i+d));if(i!==v.i){v.i=i;yearRender()}}
+function yearOpenBox(){const v=yv;if(!v||v.stage!=='box')return;const b=document.querySelector('.yr-box');if(b)b.classList.add('is-open');
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{if(yv!==v||!dlg.open||!document.querySelector('.yr-box'))return;if(v.ready){v.stage='slides'}else v.stage='wait';yearRender()},rm?0:1150)}
+async function yearShare(){const v=yv;if(!v)return;const b=v.blobs[v.i];if(!b){toast(t('tCardErr'));return}
+  const name=`memorandum-${v.y}-${v.i+1}-${v.kinds[v.i]}.jpg`;
+  if(!window.claude){try{const f=new File([b],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  const r=await deliverFile(name,b,'image/jpeg',{download:true});if(r==='ok')toast(t('tImg'));else if(r==='fallback')toast(t('tHold'))}
+function yearFilm(){const v=yv;if(!v)return;const s=v.y+'-01-01',e=v.y+'-12-31';const ms=v.D.ms.slice();if(!ms.length)return;
+  const rc={period:'anio',offset:offsetFor({period:'anio',s}),key:null,r:{s,e,label:String(v.y)},replay:true};openFilm({ms,label:String(v.y),title:t('filmT_anio')},{recap:rc})}
+function yearHTML(){
+  let out='';const fmtL=d=>fmtD(fromIso(d),{day:'numeric',month:'long',year:'numeric'});
+  const rd=capReady();if(rd){const e=emo(rd.emo);const c=e?e.color:'#D4A373';out+=`<div class="yr-hoy"><span class="yr-mini" style="--c1:${c};--c2:${c};--c3:${c}" aria-hidden="true"></span><div class="yr-hoy-t"><b>${esc(yt('capReady',new Date(rd.createdAt).getFullYear()))}</b><small>${esc(yt('capReadyS'))}</small></div><button class="btn sm primary" data-act="cap-open" data-id="${rd.id}">${esc(yt('open'))}</button></div>`}
+  const y=yrYear();if(!y||(S.settings.yrHide||[]).includes(y))return out;const D=yearData(y);if(!D.n)return out;const cs=yrColors(D);
+  const w=capWaitingList();
+  out+=`<div class="yr-hoy"><button class="yr-mini" data-act="yr-go" data-v="${y}" style="--c1:${cs[0]};--c2:${cs[1]};--c3:${cs[2]}" aria-label="${esc(yt('open'))}"></button><div class="yr-hoy-t"><b>${esc(yt('hoyT',y))}</b><small>${esc(yt('hoyS',D.n))}</small></div><button class="btn sm primary" data-act="yr-go" data-v="${y}">${esc(yt('open'))}</button><button class="disc-x" data-act="yr-x" data-v="${y}" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">✕</button></div>${w.length?`<p class="yr-capline">📦 ${esc(yt('capWaiting',w.length,fmtL(w[0].openOn)))}</p>`:''}`;
+  return out}
+/* Paquete para el futuro: se envuelve hoy y no se abre hasta el 31 de diciembre del año que viene */
+function capsOf(){return Array.isArray(S.capsules)?S.capsules:[]}
+function capReady(){const td=iso(new Date());return capsOf().filter(c=>!c.opened&&c.openOn<=td).sort((a,b)=>a.openOn.localeCompare(b.openOn))[0]||null}
+function capWaitingList(){const td=iso(new Date());return capsOf().filter(c=>!c.opened&&c.openOn>td).sort((a,b)=>a.openOn.localeCompare(b.openOn))}
+let capEmo=null,capView=null;
+function capTarget(){return (yrYear()||new Date().getFullYear())+1}
+function openCapsule(){
+  const y=capTarget(),on=y+'-12-31';const d=fmtD(fromIso(on),{day:'numeric',month:'long',year:'numeric'});
+  if(!capEmo||!S.emotions.find(e=>e.id===capEmo))capEmo=(S.emotions[0]||{}).id||null;
+  openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capT',y))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
+  <p style="margin:4px 0 12px;font-size:15.5px;line-height:1.45">${esc(yt('capLead',d))}</p>
+  <textarea class="in" id="cap-tx" maxlength="3000" placeholder="${esc(yt('capPh'))}" style="min-height:160px"></textarea>
+  <div class="ps-sub" style="margin-top:14px">${esc(yt('capColor'))}</div>
+  <div class="cap-colors">${S.emotions.map(e=>`<button class="cap-c${e.id===capEmo?' on':''}" style="--c:${e.color}" data-act="cap-emo" data-v="${e.id}" aria-label="${esc(e.name)}" title="${esc(e.name)}" aria-pressed="${e.id===capEmo}"></button>`).join('')}</div>
+  <p class="note" style="font-size:13.5px;margin-top:12px">${esc(yt('capNote'))}</p>
+  <div class="actions" style="justify-content:center"><button class="btn primary" data-act="cap-save">${esc(yt('capSave'))}</button></div>`);
+  setTimeout(()=>{const ta=$('#cap-tx');if(ta)ta.focus()},60)}
+function capSave(){
+  const ta=$('#cap-tx');const tx=(ta&&ta.value||'').trim();if(!tx){toast(yt('capEmpty'));return}
+  const y=capTarget(),on=y+'-12-31';if(!Array.isArray(S.capsules))S.capsules=[];
+  S.capsules.push({id:mkid('k'),text:cut(tx,3000),emo:capEmo,createdAt:Date.now(),openOn:on});saveLocal();
+  const e=emo(capEmo),c=e?e.color:'#D4A373';const d=fmtD(fromIso(on),{day:'numeric',month:'long',year:'numeric'});
+  openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capT',y))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
+  <div class="yr-stage">${yrBoxHTML([c,c,c],'data-act="none" tabindex="-1"',yt('capT',y)).replace('class="yr-box"','class="yr-box is-wrap"')}<p class="yr-hint" style="color:var(--ink)">${esc(yt('capDone',d))}</p></div>
+  <div class="actions" style="justify-content:center"><button class="btn primary" data-act="close">${esc(t('close'))}</button><button class="btn quiet" data-act="cap-new">${esc(yt('capMore'))}</button></div>`);
+  if(view==='hoy')render()}
+function capOpen(id){const k=capsOf().find(c=>c.id===id);if(!k)return;capView=k;const e=emo(k.emo),c=e?e.color:'#D4A373';const y0=new Date(k.createdAt).getFullYear();
+  openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capOpenT',y0))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
+  <div class="yr-stage">${yrBoxHTML([c,c,c],'data-act="cap-unwrap"',yt('open'))}<p class="yr-hint">${esc(yt('boxS'))}</p></div>`)}
+function capUnwrap(){const k=capView;if(!k)return;const b=document.querySelector('.yr-box');if(b)b.classList.add('is-open');const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  k.opened=true;k.openedAt=Date.now();saveLocal();
+  setTimeout(()=>{if(capView!==k||!dlg.open)return;const y0=new Date(k.createdAt).getFullYear();const e=emo(k.emo),c=e?e.color:'#D4A373';
+    openDlg(`<div class="dlg-head"><h2>📦 ${esc(yt('capOpenT',y0))}</h2><button class="btn quiet" data-act="close">${t('close')}</button></div>
+    <div class="cap-paper" style="--c:${c}"><small>${esc(yt('capWrote',fmtD(new Date(k.createdAt),{day:'numeric',month:'long',year:'numeric'})))}</small><p>${esc(k.text)}</p></div>
+    <div class="actions" style="justify-content:center"><button class="btn primary" data-act="cap-keep">${esc(yt('capKeep'))}</button><button class="btn quiet" data-act="close">${esc(t('close'))}</button></div>`);if(view==='hoy')render()},rm?0:1150)}
+function capKeep(){const k=capView;if(!k)return;const y0=new Date(k.createdAt).getFullYear();closeDlg();openEditor(null,{type:'dia',emo:emo(k.emo)?k.emo:undefined});if(draft){draft.title=yt('capOpenT',y0);draft.text=k.text;renderEditor()}}
 /* ---------- Resumen automático: al empezar semana, mes o año, la película aparece sola al abrir ---------- */
 function recapOn(){return !(S.settings&&S.settings.autoRecap===false)}
 function recapWeekOn(){return !!(S.settings&&S.settings.recapWeek)}
@@ -4082,6 +4306,7 @@ async function recapCard(c){
     S.cards=[{id,kind:'story',label:c.r.label,createdAt:Date.now(),auto:1,period:c.period,s:c.r.s,e:c.r.e},...(S.cards||[])];saveLocal();return id}
   catch(e){return null}finally{rep=keep.rep;storyTpl=keep.tpl;storySel=keep.sel}}
 async function openRecap(c){
+  if(c.period==='anio'&&!c.replay){const extra=['s'+range('semana',-1).s];if(c.offset<0)extra.push('m'+range('mes',-1).s);S.settings.recapSeen=[...(S.settings.recapSeen||[]),c.key,...extra].slice(-30);saveLocal();if(view==='hoy')render();openYear(+c.r.s.slice(0,4));recapCard(c);return}
   const extra=c.period==='semana'?[]:['s'+range('semana',-1).s];if(c.period==='anio'&&c.offset<0)extra.push('m'+range('mes',-1).s);
   S.settings.recapSeen=[...(S.settings.recapSeen||[]),c.key,...extra].slice(-30);saveLocal();if(view==='hoy')render();
   const keep={...rep};rep={period:c.period,offset:c.offset};const p=openFilm(null,{recap:c});rep=keep;
@@ -4421,7 +4646,7 @@ $('#importer').addEventListener('change',async e=>{
     if(!Array.isArray(p.emotions)||!Array.isArray(p.memories))throw 0;
     const fresh=S.memories.length===0;
     const merge=(cur,inc)=>{const m=new Map((cur||[]).map(x=>[x.id,x]));(inc||[]).forEach(x=>{if(x&&x.id&&(fresh||!m.has(x.id)))m.set(x.id,x)});return [...m.values()]};
-    S.emotions=merge(S.emotions,p.emotions);S.guestEmotions=merge(S.guestEmotions||[],p.guestEmotions||[]);S.drawers=merge(S.drawers,p.drawers);S.customTypes=merge(S.customTypes,p.customTypes);S.cards=merge(S.cards||[],(p.cards||[]).filter(c=>c&&p.cardImgs&&p.cardImgs[c.id]));
+    S.emotions=merge(S.emotions,p.emotions);S.guestEmotions=merge(S.guestEmotions||[],p.guestEmotions||[]);S.drawers=merge(S.drawers,p.drawers);S.customTypes=merge(S.customTypes,p.customTypes);S.cards=merge(S.cards||[],(p.cards||[]).filter(c=>c&&p.cardImgs&&p.cardImgs[c.id]));S.capsules=merge(S.capsules||[],p.capsules||[]);
     const mm=new Map(S.memories.map(x=>[x.id,x]));
     p.memories.forEach(x=>{if(!x||!x.id)return;const c=mm.get(x.id);if(!c||(x.updatedAt||x.createdAt||0)>(c.updatedAt||c.createdAt||0))mm.set(x.id,x)});
     S.memories=[...mm.values()];
@@ -5269,6 +5494,19 @@ document.addEventListener('click',e=>{
     case 'new':openEditor(null,{type:b.dataset.type,emo:b.dataset.emo});break;
     case 'open':openDetail(id);break;
     case 'close':closeDlg();break;
+    case 'yr-go':openYear(+v);break;
+    case 'yr-x':S.settings.yrHide=[...(S.settings.yrHide||[]),+v].slice(-5);saveLocal();render();break;
+    case 'yr-open':yearOpenBox();break;
+    case 'yr-next':yearStep(1);break;
+    case 'yr-prev':yearStep(-1);break;
+    case 'yr-share':yearShare();break;
+    case 'yr-film':yearFilm();break;
+    case 'cap-new':openCapsule();break;
+    case 'cap-emo':{capEmo=v;document.querySelectorAll('.cap-c').forEach(el=>{const on=el.dataset.v===v;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)});break}
+    case 'cap-save':capSave();break;
+    case 'cap-open':capOpen(id);break;
+    case 'cap-unwrap':capUnwrap();break;
+    case 'cap-keep':capKeep();break;
     case 'edit':openEditor(id);break;
     case 'del':armed(b,()=>deleteMem(id));break;
     case 'rm-pause':{S.settings.rmPaused=!rmPaused();saveLocal();const c=b.closest('.resurf-mini');if(c){b.outerHTML=rmCtlHTML();rmSchedule()}break}
