@@ -4241,7 +4241,7 @@ function yearRender(){
   openDlg(head+`<div class="yr-view"><img id="yr-img" src="${v.urls[v.i]||''}" alt="${esc(yt('boxT',v.y))} · ${v.i+1}/${n}">${v.i>0?`<button class="yr-nav p" data-act="yr-prev" aria-label="${esc(yt('prev'))}">‹</button>`:''}${!last?`<button class="yr-nav n" data-act="yr-next" aria-label="${esc(yt('next'))}">›</button>`:''}</div>
   <div class="yr-dots" aria-hidden="true">${v.kinds.map((_,i)=>`<i class="${i===v.i?'on':''}"></i>`).join('')}</div>
   <div class="actions" style="justify-content:center"><button class="btn${last?'':' primary'}" data-act="yr-share">${esc(yt('share'))}</button>${last?'':`<button class="btn quiet" data-act="yr-next">${esc(yt('next'))} →</button>`}</div>
-  ${last?`<div class="actions" style="justify-content:center;flex-wrap:wrap;margin-top:6px"><button class="btn primary" data-act="yr-film">▶ ${esc(yt('film'))}</button><button class="btn" data-act="cap-new">📦 ${esc(yt('capBtn',v.y+1))}</button></div>`:''}`);
+  <div class="actions" style="justify-content:center;flex-wrap:wrap;margin-top:6px"><button class="btn${last?' primary':''}" data-act="yr-film">▶ ${esc(yt('film'))}</button><button class="btn" data-act="cap-new">📦 ${esc(yt('capBtn',v.y+1))}</button></div>`);
   const im=$('#yr-img');if(im){let sx=null;im.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});im.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)yearStep(dx<0?1:-1)});
     im.addEventListener('click',e=>{const r=im.getBoundingClientRect();yearStep(e.clientX-r.left>r.width/2?1:-1)})}
 }
