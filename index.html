@@ -3957,11 +3957,11 @@ function inkFor(cols){return cols.reduce((a,c)=>a+lumOf(c),0)/cols.length>.36}
 function filmBg(m){const cs=(m.emotions||[]).map(emo).filter(Boolean).map(e=>e.color);return cs.length?cs:['#9A96AE']}
 function filmPola(x,m,img,cs,prog,idx,o){
   const {W,H,BG,TX,MU,SF,serif,sans,dark,lines,rr}=o;
-  if((window.__pola||'recta')==='monton')x.globalAlpha=1;
+  if((window.__pola||'monton')==='monton')x.globalAlpha=1;
   x.save();x.fillStyle=BG;x.fillRect(0,0,W,H);
   cs.forEach((c,j)=>{const cx=j%2?W*0.85:W*0.15,cy=H*(0.22+0.5*j/Math.max(1,cs.length)),g=x.createRadialGradient(cx,cy,10,cx,cy,900);g.addColorStop(0,c+(dark?'66':'88'));g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,W,H)});
   const cw=860,pw=780,phh=900,pad=40,ch=pad+phh+230,hasT=o.text&&(m.quote||m.text),cx=W/2,cy=hasT?190+ch/2:H/2-20;
-  const mode=window.__pola||'recta';
+  const mode=window.__pola||'monton';
   const card=(m,img,ang,z,dx,dy,pg)=>{x.save();x.translate(cx+dx,cy+dy);x.rotate(ang);x.scale(z,z);
   x.shadowColor='rgba(20,16,40,.35)';x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle='#FBF9F4';x.fillRect(-cw/2,-ch/2,cw,ch);x.shadowColor='transparent';
   const px=-pw/2,py=-ch/2+pad;x.save();x.beginPath();x.rect(px,py,pw,phh);x.clip();
@@ -3972,7 +3972,7 @@ function filmPola(x,m,img,cs,prog,idx,o){
   ty=lines(memTitle(m),`64px ${serif}`,'#26233D',px,ty+74,pw,70,2);
   let X=px;x.font=`500 26px ${sans}`;(m.emotions||[]).map(emo).filter(Boolean).slice(0,3).forEach(e=>{const w=x.measureText(e.name).width+44;if(X+w>px+pw)return;x.fillStyle=e.color;x.beginPath();x.arc(X+10,ty+6,10,0,7);x.fill();x.fillStyle='#5C5870';x.fillText(e.name,X+28,ty+15);X+=w+14});
   x.restore()};
-  if(mode==='monton'){const F=film,prev=[];if(F&&F.photo!==false)for(let i=idx-1;i>=0&&prev.length<3;i--){const pm=F.ms[i],pi=F.imgs.get(pm.id);if(pi)prev.unshift([pm,pi,i])}
+  if(mode==='monton'){const F=film;let prev=o.prev;if(!prev){prev=[];if(F&&F.photo!==false&&F.ms)for(let i=idx-1;i>=0&&prev.length<3;i--){const pm=F.ms[i],pi=F.imgs.get(pm.id);if(pi)prev.unshift([pm,pi,i])}}
     const A=i=>(((i*37)%7)-3)*0.024,D=i=>[(((i*53)%5)-2)*16,(((i*29)%5)-2)*12];prev.forEach(([pm,pi,i])=>card(pm,pi,A(i),1,D(i)[0],D(i)[1],0.5));
     const e=1-Math.pow(1-Math.min(1,prog/0.2),3);card(m,img,A(idx)+(1-e)*0.09,1.14-0.14*e,D(idx)[0],D(idx)[1]-320*(1-e),0.5)}
   else if(mode==='recta')card(m,img,0,1,0,0,prog);
@@ -4004,16 +4004,10 @@ function filmFrame(cv,ts){
   const k=ts-tl.intro;const i=Math.min(n-1,Math.floor(k/tl.per));
   if(k<n*tl.per&&P){
     const local=k-i*tl.per,fade=Math.min(0.5,tl.per*0.3);
-    const drawPh=(it,alpha,lt)=>{const img=f.imgs.get(it.pid);if(!img)return;x.globalAlpha=alpha;const z=1.04+0.08*(lt/tl.per);const iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(W/iw,H/ih)*z,sw=W/sc,sh=H/sc;x.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,W,H);
-      const g=x.createLinearGradient(0,H*0.76,0,H);g.addColorStop(0,'rgba(15,14,22,0)');g.addColorStop(1,'rgba(15,14,22,.66)');x.fillStyle=g;x.fillRect(0,H*0.76,W,H*0.24);
-      const m=it.m;const es=(m.emotions||[]).map(emo).filter(Boolean);
-      x.font=`46px ${serif}`;let tt=memTitle(m);while(x.measureText(tt).width>900&&tt.length>4)tt=tt.slice(0,-2);if(tt!==memTitle(m))tt=tt.trim()+'…';
-      x.fillStyle='#fff';x.fillText(tt,90,1748);
-      let X=90;x.font=`500 26px ${sans}`;x.fillStyle='rgba(255,255,255,.75)';const dt=fmt(m.date,{day:'numeric',month:'short',year:'numeric'});x.fillText(dt,X,1796);X+=x.measureText(dt).width+28;
-      es.slice(0,3).forEach(e=>{const w=x.measureText(e.name).width+40;if(X+w>990)return;x.fillStyle=e.color;x.beginPath();x.arc(X+9,1787,9,0,7);x.fill();x.fillStyle='rgba(255,255,255,.85)';x.fillText(e.name,X+24,1796);X+=w+10});
-      x.globalAlpha=1};
-    if(i>0&&local<fade){drawPh(f.items[i-1],1,tl.per);drawPh(f.items[i],ease(local/fade),local)}else drawPh(f.items[i],1,local);
-    x.fillStyle='rgba(255,255,255,.55)';x.font=`500 24px ${sans}`;x.textAlign='right';x.fillText('memorandumapp.com',990,1860);x.textAlign='left';
+    const drawPh=(it,alpha,lt,idx)=>{const img=f.imgs.get(it.pid);if(!img)return;x.globalAlpha=alpha;const prev=[];for(let j=idx-1;j>=0&&prev.length<3;j--){const q=f.items[j],qi=f.imgs.get(q.pid);if(qi)prev.unshift([q.m,qi,j])}
+      filmPola(x,it.m,img,filmBg(it.m),lt/tl.per,idx,{W,H,BG,TX,MU,SF,serif,sans,dark,lines,rr,text:false,prev});x.globalAlpha=1};
+    if(i>0&&local<fade){drawPh(f.items[i-1],1,tl.per,i-1);drawPh(f.items[i],ease(local/fade),local,i)}else drawPh(f.items[i],1,local,i);
+    foot();
     drawProg();return;
   }
   if(k<n*tl.per){
