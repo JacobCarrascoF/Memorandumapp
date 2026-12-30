@@ -3909,7 +3909,9 @@ async function openPhotoFilm(){
   if(!film)return;film.items=film.items.filter(it=>film.imgs.has(it.pid));if(!film.items.length){closeDlg();toast(t('galleryEmpty'));return}
   filmStart();
 }
-function filmPick(ms,n=36){if(ms.length<=n)return ms.slice();const sc=m=>((m.photos||[]).length?4:0)+(m.title?1.5:0)+((m.text||'').length>60?1:0)+((m.emotions||[]).length?0.5:0);const out=[];for(let i=0;i<n;i++){const a=Math.floor(i*ms.length/n),b=Math.max(a+1,Math.floor((i+1)*ms.length/n));let best=ms[a];for(let j=a;j<b;j++)if(sc(ms[j])>sc(best))best=ms[j];out.push(best)}return out}
+function filmPick(ms,n=36){if(ms.length<=n)return ms.slice();const ph=m=>(m.photos||[]).length>0;const sc=m=>(m.title?1.5:0)+((m.text||'').length>60?1:0)+((m.emotions||[]).length?0.5:0);
+  const spread=(L,k)=>{const out=[];if(k<=0)return out;for(let i=0;i<k;i++){const a=Math.floor(i*L.length/k),b=Math.max(a+1,Math.floor((i+1)*L.length/k));let best=L[a];for(let j=a;j<b;j++)if(sc(L[j])>sc(best))best=L[j];out.push(best)}return out};
+  const P=ms.filter(ph);if(P.length>=n)return spread(P,n);const rest=ms.filter(m=>!ph(m));const pick=new Set([...P,...spread(rest,n-P.length)]);return ms.filter(m=>pick.has(m))}
 async function openFilm(sel,opts){
   const rc=opts&&opts.recap;if(!isPlus()&&!rc){goPlus('film');return}
   let ms,label,title;
