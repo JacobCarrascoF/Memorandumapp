@@ -3105,7 +3105,7 @@ function vInforme(){
     <div class="tb-view hscroll" role="tablist" data-hs="infview">${[['res','infRes'],['emo','infEmo'],['hab','infHab'],['tipos','infTypes'],['cajones','infDrawers'],['words','infWords']].map(([k,l])=>`<button class="chip" role="tab" data-act="inf-tab" data-v="${k}" aria-pressed="${infTab===k}">${esc(t(l))}</button>`).join('')}</div>
     <div class="seg seg-full" role="group" aria-label="${esc(t('period'))}" style="margin-top:10px">${['dia','semana','mes','anio'].map(k=>`<button data-act="period" data-v="${k}" aria-pressed="${rep.period===k}">${esc(t('relojScales')[k])}</button>`).join('')}</div>
     <div class="period tb-nav"><button class="btn quiet" data-act="prev" aria-label="${esc(t('prev'))}">‹</button><strong>${esc(r.label)}</strong><button class="btn quiet" data-act="next" aria-label="${esc(t('next'))}"${rep.offset>=0?' disabled style="opacity:.3"':''}>›</button></div>
-  </div>${vis().length&&infTab==='res'?relojHTML():''}
+  </div>${rep.period==='anio'&&yearData(+r.s.slice(0,4)).n?`<div class="row" style="justify-content:center;margin:4px 0 14px"><button class="btn" data-act="yr-go" data-v="${r.s.slice(0,4)}"><span class="yr-mini" aria-hidden="true" style="width:22px;height:22px;border-radius:5px;margin-right:8px;vertical-align:-5px;display:inline-block;--c1:${yrColors(yearData(+r.s.slice(0,4)))[0]};--c2:${yrColors(yearData(+r.s.slice(0,4)))[1]};--c3:${yrColors(yearData(+r.s.slice(0,4)))[2]}"></span>${esc(yt('boxT',r.s.slice(0,4)))}</button></div>`:''}${vis().length&&infTab==='res'?relojHTML():''}
   ${st.ms.length&&showShare()?`<div class="row" style="justify-content:center;margin:-4px 0 18px"><button class="btn primary inf-create" data-act="inf-create">✦ ${esc(t('createShort'))}</button></div>`:''}`;
   if(!st.ms.length){
     return h+`<div class="empty-state"><p>${esc(t('repEmpty',word))}</p><button class="btn primary" data-act="new">${t('navNew')}</button></div>`;
@@ -3909,7 +3909,7 @@ async function openPhotoFilm(){
   if(!film)return;film.items=film.items.filter(it=>film.imgs.has(it.pid));if(!film.items.length){closeDlg();toast(t('galleryEmpty'));return}
   filmStart();
 }
-function filmPick(ms,n=36){if(ms.length<=n)return ms.slice();const out=[];for(let i=0;i<n;i++)out.push(ms[Math.round(i*(ms.length-1)/(n-1))]);return out}
+function filmPick(ms,n=36){if(ms.length<=n)return ms.slice();const sc=m=>((m.photos||[]).length?4:0)+(m.title?1.5:0)+((m.text||'').length>60?1:0)+((m.emotions||[]).length?0.5:0);const out=[];for(let i=0;i<n;i++){const a=Math.floor(i*ms.length/n),b=Math.max(a+1,Math.floor((i+1)*ms.length/n));let best=ms[a];for(let j=a;j<b;j++)if(sc(ms[j])>sc(best))best=ms[j];out.push(best)}return out}
 async function openFilm(sel,opts){
   const rc=opts&&opts.recap;if(!isPlus()&&!rc){goPlus('film');return}
   let ms,label,title;
