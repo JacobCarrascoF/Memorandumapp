@@ -778,6 +778,7 @@ body.sky-fs nav.tabs,body.sky-fs header.top{visibility:hidden}
 .rm-txt strong{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
 .rm-txt em{font-family:var(--serif);font-size:15.5px;color:color-mix(in srgb,var(--ink) 75%,var(--muted))}
 
+.rev-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.disc.rev{align-items:flex-start;padding:12px 12px 12px 14px}.disc.rev .disc-ic{margin-top:2px}
 .disc{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 8px 10px 14px;margin:0 0 16px}
 .disc-ic{font-size:18px;color:var(--accent);flex:none}.disc-tx{flex:1;min-width:0;font-size:14px;line-height:1.35}.disc-tx small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .disc .btn.sm{flex:none;padding:7px 14px;font-size:14px}.disc-x{flex:none;border:0;background:none;color:var(--muted);font-size:15px;width:30px;height:30px;border-radius:50%;cursor:pointer}
@@ -2371,6 +2372,16 @@ function discTip(){if(!discOn()||vis().length<2)return null;const today=iso(new 
   const seen=new Set(S.settings.discSeen||[]);const d=S.settings.discDay;
   if(d&&d.d===today){const x=DISC.find(z=>z.k===d.k);if(x&&!seen.has(x.k)&&!x.done())return x}
   const x=DISC.find(z=>!seen.has(z.k)&&!z.done());if(!x)return null;S.settings.discDay={d:today,k:x.k};try{saveLocal()}catch(e){}return x}
+/* Aviso para pedir reseña en Google Play: solo en la app de Play, a los 10 recuerdos propios; «Ahora no» vuelve una vez a los 60 días */
+const REV_T={es:{t:n=>`${n} recuerdos guardados`,s:'Una reseña tuya en Google Play ayuda a que otras personas encuentren Memorándum.',go:'Escribir reseña',no:'Ahora no'},
+  ca:{t:n=>`${n} records desats`,s:'Una ressenya teva a Google Play ajuda altres persones a trobar Memoràndum.',go:'Escriure ressenya',no:'Ara no'},
+  en:{t:n=>`${n} memories saved`,s:'Your review on Google Play helps other people find Memorandum.',go:'Write a review',no:'Not now'}};
+const REV_URL='https://play.google.com/store/apps/details?id=com.memorandumapp.app';
+function revT(k,...a){const L=REV_T[lang()]||REV_T.es;const v=L[k];return typeof v==='function'?v(...a):v}
+function revCount(){return vis().filter(m=>!isSample(m)).length}
+function revShow(){if(!isPlayApp())return false;const rv=S.settings.rev||{};if(rv.done||(rv.n||0)>=2)return false;if(rv.n===1&&Date.now()<(rv.at||0)+60*864e5)return false;return revCount()>=10}
+function revHTML(){if(!revShow())return '';
+  return `<div class="disc rev"><span class="disc-ic" aria-hidden="true">★</span><div class="disc-tx"><small>${esc(revT('t',revCount()))}</small><span>${esc(revT('s'))}</span><div class="rev-b"><button class="btn sm primary" data-act="rev-go">${esc(revT('go'))}</button><button class="btn sm quiet" data-act="rev-no">${esc(revT('no'))}</button></div></div></div>`}
 function discHTML(){const x=discTip();if(!x)return '';
   return `<div class="disc"><span class="disc-ic" aria-hidden="true">✦</span><div class="disc-tx"><small>${esc(t('discKick'))}</small><span>${esc(t('discT')[x.k])}</span></div><button class="btn sm" data-act="disc-go" data-v="${x.k}">${esc(t('discTry'))}</button><button class="disc-x" data-act="disc-x" data-v="${x.k}" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">✕</button></div>`}
 function discMark(k){const s0=new Set(S.settings.discSeen||[]);s0.add(k);S.settings.discSeen=[...s0];S.settings.discClosed=iso(new Date());saveLocal()}
@@ -2412,7 +2423,7 @@ function vHoy(){
   const nm=(S.profile.name||'').trim();
   let h=`<div class="arch-head hoy-head"><h1 class="greet">${t('hello',new Date().getHours())}${nm?', '+esc(nm):''}.</h1>${vis().length&&showDyBtn()?`<button class="dy-cta" data-act="dy-open" data-v="all" aria-label="${esc(t('diaryOpen'))}"><i class="nb" aria-hidden="true"></i><span>${esc(t('diaryTitle'))}</span></button>`:''}</div>
   <p class="today-date">${esc(cap(fmt(today,{weekday:'long',day:'numeric',month:'long'})))}${streakHTML()}</p>
-  ${photoLostHTML()}${S.memories.length?yearHTML():''}${S.memories.length?nudgeHTML():''}${discHTML()}
+  ${photoLostHTML()}${S.memories.length?yearHTML():''}${S.memories.length?nudgeHTML():''}${revShow()?revHTML():discHTML()}
   <div class="strip${grow?' grow':''}" aria-label="${esc(t('stripCap'))}">${stripHTML()}</div>
   <div class="strip-cap"><span>${t('stripCap')}</span><span>${t('today')}</span></div>${rumboHTML(grow)}
   ${tdCardHTML()}
@@ -2420,7 +2431,7 @@ function vHoy(){
   <div class="${S.emotions.length>9?'checkin hscroll hs-emos':'checkin'}" data-hs="checkin">${emosByUse().map(e=>`<button class="swatch-btn" style="--c:${e.color}" data-act="new" data-type="dia" data-emo="${e.id}"><i></i>${esc(e.name)}</button>`).join('')}</div>`;
   h+=installBanner();
   h+=plusBanner();
-  if(!h.includes('data-act="plus-later"')&&!h.includes('data-act="trial-ok"'))h+=feedbackBanner();
+  if(!h.includes('data-act="plus-later"')&&!h.includes('data-act="trial-ok"')&&!h.includes('data-act="rev-go"'))h+=feedbackBanner();
   if(!S.memories.length){
     h+=`<div class="empty-state"><p>${esc(t('emptyHoy'))}</p>
     <div class="row"><button class="btn primary" data-act="new">${t('navNew')}</button><button class="btn" data-act="seed">${t('loadExamples')}</button><button class="btn quiet" data-act="restore">${t('restoreBtn')}</button></div></div>`;
@@ -5691,6 +5702,8 @@ document.addEventListener('click',e=>{
     case 'fb-rate':fbRate=+v;document.querySelectorAll('[data-act=fb-rate]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===fbRate)));break;
     case 'fb-send':sendFeedback();break;
     case 'fb-go':openFeedback();break;
+    case 'rev-go':S.settings.rev={...(S.settings.rev||{}),done:true,at:Date.now()};saveLocal();try{window.open(REV_URL,'_blank','noopener')}catch(e){location.href=REV_URL}render();break;
+    case 'rev-no':{const rv=S.settings.rev||{};S.settings.rev={n:(rv.n||0)+1,at:Date.now()};saveLocal();render();break}
     case 'fb-no':S.settings.fbAsked=true;savePalette();render();break;
     case 'cn-sky':{closeDlg();filters=NOFILTER();skyPeriod={kind:'all'};archMode='constelacion';go('archivo');setTimeout(()=>{if(skyLast){const i=skyLast.nodes.findIndex(n=>n.m.id===id);if(i>=0){skySelect(i);const el=$('#sky');if(el)el.scrollIntoView({block:'center'})}}},350);break}
     case 'share-dual':openShare('dual',{ids:String(v).split(',')});break;
