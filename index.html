@@ -778,6 +778,7 @@ body.sky-fs nav.tabs,body.sky-fs header.top{visibility:hidden}
 .rm-txt strong{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
 .rm-txt em{font-family:var(--serif);font-size:15.5px;color:color-mix(in srgb,var(--ink) 75%,var(--muted))}
 
+.ed-fchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.ed-fchips .chip{cursor:pointer;font:inherit;font-size:13.5px}.ed-fchips .chip:not([aria-pressed="true"]){color:var(--ink)}
 .rev-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.disc.rev{align-items:flex-start;padding:12px 12px 12px 14px}.disc.rev .disc-ic{margin-top:2px}
 .disc{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 8px 10px 14px;margin:0 0 16px}
 .disc-ic{font-size:18px;color:var(--accent);flex:none}.disc-tx{flex:1;min-width:0;font-size:14px;line-height:1.35}.disc-tx small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -1125,7 +1126,7 @@ es:{
   ],
   types:{
     dia:{label:'Día',plural:'días',t:'Título del día',src:null,ph:'¿Qué pasó? ¿Cómo te sentiste?'},
-    libro:{label:'Libro',plural:'libros',t:'Título del libro',src:'Autor',q:'Cita',qph:'La frase subrayada, tal cual',page:true,ph:'Lo que te removió, lo que pensaste al leerla'},
+    libro:{label:'Libro',plural:'libros',fields:[{k:'rating',kind:'stars',label:'Valoración'},{k:'got',kind:'text',label:'De dónde viene',ph:'La librería, un regalo, la biblioteca…',chips:['Librería','Regalo','Biblioteca','Prestado','Segunda mano','Digital']}],t:'Título del libro',src:'Autor',q:'Cita',qph:'La frase subrayada, tal cual',page:true,ph:'Lo que te removió, lo que pensaste al leerla'},
     pelicula:{label:'Película',plural:'películas',t:'Película o serie',src:'Dirección',q:'Una frase',qph:'Algo que dijo alguien en la película',ph:'Con qué te quedaste al salir'},
     cancion:{label:'Canción',plural:'canciones',t:'Canción',src:'Artista',q:'Un verso',qph:'El verso que se te quedó',ph:'Qué te trae cuando suena'},
     lugar:{label:'Lugar',plural:'lugares',t:'Lugar',src:null,ph:'Cómo olía, cómo sonaba, con quién estabas'},
@@ -1363,7 +1364,7 @@ en:{
   ],
   types:{
     dia:{label:'Day',plural:'days',t:'Title of the day',src:null,ph:'What happened? How did you feel?'},
-    libro:{label:'Book',plural:'books',t:'Book title',src:'Author',q:'Quote',qph:'The underlined line, word for word',page:true,ph:'What stirred you, what you thought as you read it'},
+    libro:{label:'Book',plural:'books',fields:[{k:'rating',kind:'stars',label:'Rating'},{k:'got',kind:'text',label:'Where it came from',ph:'A bookshop, a gift, the library…',chips:['Bookshop','Gift','Library','Borrowed','Second-hand','Digital']}],t:'Book title',src:'Author',q:'Quote',qph:'The underlined line, word for word',page:true,ph:'What stirred you, what you thought as you read it'},
     pelicula:{label:'Film',plural:'films',t:'Film or series',src:'Director',q:'A line',qph:'Something someone said in the film',ph:'What stayed with you as you walked out'},
     cancion:{label:'Song',plural:'songs',t:'Song',src:'Artist',q:'A lyric',qph:'The line that stayed with you',ph:'What it brings back when it plays'},
     lugar:{label:'Place',plural:'places',t:'Place',src:null,ph:'How it smelled, how it sounded, who you were with'},
@@ -1601,7 +1602,7 @@ ca:{
   ],
   types:{
     dia:{label:'Dia',plural:'dies',t:'Títol del dia',src:null,ph:`Què ha passat? Com t'has sentit?`},
-    libro:{label:'Llibre',plural:'llibres',t:'Títol del llibre',src:'Autor',q:'Cita',qph:'La frase subratllada, tal qual',page:true,ph:'El que et va remoure, el que vas pensar en llegir-la'},
+    libro:{label:'Llibre',plural:'llibres',fields:[{k:'rating',kind:'stars',label:'Valoració'},{k:'got',kind:'text',label:"D'on ve",ph:'La llibreria, un regal, la biblioteca…',chips:['Llibreria','Regal','Biblioteca','Prestat','Segona mà','Digital']}],t:'Títol del llibre',src:'Autor',q:'Cita',qph:'La frase subratllada, tal qual',page:true,ph:'El que et va remoure, el que vas pensar en llegir-la'},
     pelicula:{label:'Pel·lícula',plural:'pel·lícules',t:'Pel·lícula o sèrie',src:'Direcció',q:'Una frase',qph:'Alguna cosa que va dir algú a la pel·lícula',ph:'Amb què et vas quedar en sortir'},
     cancion:{label:'Cançó',plural:'cançons',t:'Cançó',src:'Artista',q:'Un vers',qph:`El vers que se t'ha quedat`,ph:'Què et porta quan sona'},
     lugar:{label:'Lloc',plural:'llocs',t:'Lloc',src:null,ph:'Com feia olor, com sonava, amb qui hi eres'},
@@ -3410,7 +3411,7 @@ function renderEditor(focusSel){
   ${ty.src?`<label class="f" for="ed-src">${ty.src} <small>${t('optional')}</small></label><input class="in" id="ed-src" data-ed="source" value="${esc(draft.source)}">`:''}
   ${(ty.fields||[]).map(f=>{const v=(draft.fields||{})[f.k];if(f.kind==='stars'){const n=+v||0;return `<label class="f">${esc(f.label)} <small>${t('optional')}</small></label><div class="stars-in" role="radiogroup" aria-label="${esc(f.label)}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${n===i}" aria-label="${esc(t('starsLbl',i))}" data-act="ed-star" data-v="${f.k}:${i}" class="${i<=n?'on':''}">★</button>`).join('')}</div>`}
     const prev=[...new Set(S.memories.filter(o=>o.type===draft.type&&o.fields&&o.fields[f.k]).map(o=>o.fields[f.k]))];
-    return `<label class="f" for="ed-f-${f.k}">${esc(f.label)} <small>${t('optional')}</small></label><input class="in" id="ed-f-${f.k}" data-edf="${f.k}" value="${esc(v||'')}" maxlength="80" autocomplete="off"${prev.length?` list="ed-fl-${f.k}"`:''}>${prev.length?`<datalist id="ed-fl-${f.k}">${prev.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>`:''}`}).join('')}
+    return `<label class="f" for="ed-f-${f.k}">${esc(f.label)} <small>${t('optional')}</small></label><input class="in" id="ed-f-${f.k}" data-edf="${f.k}" value="${esc(v||'')}" maxlength="80" autocomplete="off"${f.ph?` placeholder="${esc(f.ph)}"`:''}${prev.length?` list="ed-fl-${f.k}"`:''}>${f.chips?`<div class="chips ed-fchips">${f.chips.map(c=>`<button type="button" class="chip" aria-pressed="${(v||'')===c}" data-act="ed-fchip" data-v="${esc(f.k)}" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}${prev.length?`<datalist id="ed-fl-${f.k}">${prev.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>`:''}`}).join('')}
   <label class="f">${t('emotions')} <small>${t('emoHint')}</small></label>
   ${emosRow}
   ${ty.q?`<label class="f" for="ed-quote">${ty.q} <small>${t('optional')}</small></label><textarea class="in" id="ed-quote" data-ed="quote" placeholder="${esc(ty.qph)}" style="min-height:80px;font-style:italic">${esc(draft.quote||'')}</textarea>`:''}
@@ -5789,6 +5790,7 @@ document.addEventListener('click',e=>{
     case 'onb-seed':finishOnboarding();seed();break;
     // editor
     case 'ed-tpl':{const nt=createTplType(v);draft.type=nt.id;draft.source='';draft.link='';newTypeOpen=false;newTypeName='';renderEditor();break}
+    case 'ed-fchip':{const f={...(draft.fields||{})};f[v]=(f[v]===id)?'':id;draft.fields=f;renderEditor();break}
     case 'ed-star':{const [k,n]=v.split(':');const f={...(draft.fields||{})};f[k]=(+f[k]===+n)?0:+n;draft.fields=f;renderEditor();break}
     case 'arch-sort':archSort=v;render();break;
     case 'ed-type':draft.type=v;if(!typeOf(v).src)draft.source='';renderEditor();break;
